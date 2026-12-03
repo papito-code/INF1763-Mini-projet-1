@@ -42,12 +42,18 @@ public class GestionnaireDeTaches {
         return null;
     }
 
-    // US-03 : marque une tâche existante comme terminée.
-    public Tache terminerTache(int id) {
+       // Renvoie la tâche qui a cet identifiant, ou lève une exception si elle n'existe pas.
+    private Tache trouverTacheExistante(int id) {
         Tache tache = trouverParId(id);
         if (tache == null) {
             throw new IllegalArgumentException("Aucune tâche avec l'identifiant " + id + ".");
         }
+        return tache;
+    }
+
+    // US-03 : marque une tâche existante comme terminée.
+    public Tache terminerTache(int id) {
+        Tache tache = trouverTacheExistante(id);
         if (tache.getStatut().equals("Terminée")) {
             throw new IllegalStateException(
                     "La tâche " + id + " est déjà terminée. Aucune modification n'est nécessaire.");
