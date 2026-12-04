@@ -240,11 +240,7 @@ public class Main {
                     if (saisie.isEmpty()) {
                         break;
                     }
-                    try {
-                        echeance = LocalDate.parse(saisie);
-                    } catch (DateTimeParseException e) {
-                        System.out.println("Erreur : date invalide. Utilisez le format AAAA-MM-JJ avec une date qui existe.");
-                    }
+                    echeance = analyserDate(saisie);
                 }
 
                 if (echeance == null) {
