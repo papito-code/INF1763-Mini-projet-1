@@ -42,7 +42,6 @@ public class Main {
 
         while (true) {
             
-            // liste des taches
             ArrayList<Tache> taches = gestionnaire.getTaches();
 
             System.out.print(
@@ -169,9 +168,7 @@ public class Main {
             //choix == 3 terminer une tache
             } else if (choix == 3) {
 
-                // verifie si il y a des taches qui existe avant quoi que ce soit
-                if (taches.size() < 1) {
-                    System.out.println("\nAucune tâche crée pour l'instant");
+                if (signalerListeVide(taches)) {
                     continue;
                 }
 
@@ -188,13 +185,10 @@ public class Main {
             // choix == 4 modifier une priorite
             } else if (choix == 4) {
 
-                // verifie si il y a des taches qui existe avant quoi que ce soit
-                if (taches.size() < 1) {
-                    System.out.println("\nAucune tâche crée pour l'instant");
+                if (signalerListeVide(taches)) {
                     continue;
                 }
 
-                // demande et verifie la validite de l'id
                 int id = lireIdentifiantDeTacheExistante(taches, scanner);
 
                 System.out.print("Nouvelle priorité (" + Priorite.BASSE + ", " + Priorite.NORMALE
@@ -214,15 +208,12 @@ public class Main {
             //choix 5 : attribuer une échéance (US-05)
             } else if (choix == 5) {
 
-                // verifie si il y a des taches qui existe avant quoi que ce soit
-                if (taches.size() < 1) {
-                    System.out.println("\nAucune tâche crée pour l'instant");
+                if (signalerListeVide(taches)) {
                     continue;
                 }
 
                 System.out.println();
 
-                // demande et verifie la validite de l'id
                 int id = lireIdentifiantDeTacheExistante(taches, scanner);
 
                 // On refuse avant de demander la date si la tâche a déjà une échéance.
@@ -263,15 +254,12 @@ public class Main {
 
             //choix 6 : modifier une échéance
             } else if (choix == 6) {
-                // verifie si il y a des taches qui existe avant quoi que ce soit
-                if (taches.size() < 1) {
-                    System.out.println("\nAucune tâche crée pour l'instant");
+                if (signalerListeVide(taches)) {
                     continue;
                 }
 
                 System.out.println();
 
-                // demande et verifie la validite de l'id
                 int id = lireIdentifiantDeTacheExistante(taches, scanner);
 
                 LocalDate echeance = null;
@@ -310,13 +298,10 @@ public class Main {
             //choix 7 : retirer une échéance
             } else if (choix == 7) {
 
-                // verifie si il y a des taches qui existe avant quoi que ce soit
-                if (taches.size() < 1) {
-                    System.out.println("\nAucune tâche crée pour l'instant");
+                if (signalerListeVide(taches)) {
                     continue;
                 }
 
-                // demande et verifie la validite de l'id
                 int id = lireIdentifiantDeTacheExistante(taches, scanner);
                 System.out.println();
 
@@ -344,6 +329,14 @@ public class Main {
         }
 
         scanner.close();
+    }
+
+    private static boolean signalerListeVide(ArrayList<Tache> taches) {
+        if (taches.isEmpty()) {
+            System.out.println("\nAucune tâche crée pour l'instant");
+            return true;
+        }
+        return false;
     }
 
     public static int lireIdentifiantDeTacheExistante( ArrayList<Tache> taches, Scanner scanner) {
