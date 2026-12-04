@@ -149,6 +149,29 @@ Les 12 scénarios rejoués donnent les mêmes sorties que les références. Une 
 
 Lien vers la PR à ajouter après son ouverture.
 
+### R9 — Extraire le contrôle de liste vide
+
+**Avant** — Les options 3 à 7 de `Main.java` répétaient le même contrôle.
+
+```java
+if (taches.size() < 1) {
+    System.out.println("\nAucune tâche crée pour l'instant");
+    continue;
+}
+```
+
+**Après** — Les cinq options appellent la même méthode.
+
+```java
+if (signalerListeVide(taches)) {
+    continue;
+}
+```
+
+La méthode affiche le message et renvoie `true` si la liste est vide. Chaque action revient alors au menu avant de demander un identifiant. Les options 2 à 7 ont été comparées sur une liste vide et produisent les mêmes sorties, sauts de ligne inclus.
+
+Lien vers la PR à ajouter après son ouverture.
+
 Ce que ça facilite : (Le nom dit maintenant que la méthode lit un identifiant et que cette tâche existe, donc on n'a plus à ouvrir la méthode pour le comprendre. ) 
 
 ### R-10 : Code superflu (import et branche vide)
