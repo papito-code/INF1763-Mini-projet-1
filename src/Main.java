@@ -86,27 +86,8 @@ public class Main {
                 terminerTache(scanner, gestionnaire);
 
             } else if (choix == MODIFIER_PRIORITE) {
+                modifierPriorite(scanner, gestionnaire);
 
-                if (signalerListeVide(taches)) {
-                    continue;
-                }
-
-                int id = lireIdentifiantDeTacheExistante(taches, scanner);
-
-                System.out.print("Nouvelle priorité (" + Priorite.BASSE + ", " + Priorite.NORMALE
-                        + " ou " + Priorite.ELEVEE + ") : ");
-                String priorite = scanner.nextLine();
-                try {
-                    
-                   if (!gestionnaire.modifierPriorite(id, priorite)) {
-                        System.out.println("La tâche " + id + " a déjà la priorité "
-                                + gestionnaire.trouverParId(id).getPriorite()
-                                + ". Aucune modification n'a été faite.");
-                    }
-                } catch (IllegalArgumentException e) {
-                    System.out.println(e.getMessage());
-                }
-            
             } else if (choix == ATTRIBUER_ECHEANCE) {
 
                 if (signalerListeVide(taches)) {
@@ -349,6 +330,30 @@ public class Main {
             System.out.println("La tâche " + id + " (« " + tache.getTitre()
                     + " ») est maintenant terminée. Statut : " + Statut.A_FAIRE + " -> " + Statut.TERMINEE + ".");
         } catch (IllegalArgumentException | IllegalStateException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+    private static void modifierPriorite(Scanner scanner, GestionnaireDeTaches gestionnaire) {
+        ArrayList<Tache> taches = gestionnaire.getTaches();
+
+        if (signalerListeVide(taches)) {
+            return;
+        }
+
+        int id = lireIdentifiantDeTacheExistante(taches, scanner);
+
+        System.out.print("Nouvelle priorité (" + Priorite.BASSE + ", " + Priorite.NORMALE
+                + " ou " + Priorite.ELEVEE + ") : ");
+        String priorite = scanner.nextLine();
+        try {
+
+           if (!gestionnaire.modifierPriorite(id, priorite)) {
+                System.out.println("La tâche " + id + " a déjà la priorité "
+                        + gestionnaire.trouverParId(id).getPriorite()
+                        + ". Aucune modification n'a été faite.");
+            }
+        } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
         }
     }
