@@ -52,7 +52,6 @@ public class Main {
 
         while (true) {
             
-            // liste des taches
             ArrayList<Tache> taches = gestionnaire.getTaches();
 
             System.out.print(
@@ -184,9 +183,7 @@ public class Main {
 
             } else if (choix == TERMINER_TACHE) {
 
-                // verifie si il y a des taches qui existe avant quoi que ce soit
-                if (taches.size() < 1) {
-                    System.out.println("\nAucune tâche crée pour l'instant");
+                if (signalerListeVide(taches)) {
                     continue;
                 }
 
@@ -202,22 +199,18 @@ public class Main {
             
             } else if (choix == MODIFIER_PRIORITE) {
 
-                // verifie si il y a des taches qui existe avant quoi que ce soit
-                if (taches.size() < 1) {
-                    System.out.println("\nAucune tâche crée pour l'instant");
+                if (signalerListeVide(taches)) {
                     continue;
                 }
 
-                // demande et verifie la validite de l'id
                 int id = lireIdentifiantDeTacheExistante(taches, scanner);
 
                 System.out.print("Nouvelle priorité (" + Priorite.BASSE + ", " + Priorite.NORMALE
                         + " ou " + Priorite.ELEVEE + ") : ");
                 String priorite = scanner.nextLine();
                 try {
-                    if (gestionnaire.modifierPriorite(id, priorite)) {
-                     
-                    } else {
+                    
+                   if (!gestionnaire.modifierPriorite(id, priorite)) {
                         System.out.println("La tâche " + id + " a déjà la priorité "
                                 + gestionnaire.trouverParId(id).getPriorite()
                                 + ". Aucune modification n'a été faite.");
@@ -228,15 +221,12 @@ public class Main {
             
             } else if (choix == ATTRIBUER_ECHEANCE) {
 
-                // verifie si il y a des taches qui existe avant quoi que ce soit
-                if (taches.size() < 1) {
-                    System.out.println("\nAucune tâche crée pour l'instant");
+                if (signalerListeVide(taches)) {
                     continue;
                 }
 
                 System.out.println();
 
-                // demande et verifie la validite de l'id
                 int id = lireIdentifiantDeTacheExistante(taches, scanner);
 
                 // On refuse avant de demander la date si la tâche a déjà une échéance.
@@ -276,15 +266,12 @@ public class Main {
                 }
 
             } else if (choix == MODIFIER_ECHEANCE) {
-                // verifie si il y a des taches qui existe avant quoi que ce soit
-                if (taches.size() < 1) {
-                    System.out.println("\nAucune tâche crée pour l'instant");
+                if (signalerListeVide(taches)) {
                     continue;
                 }
 
                 System.out.println();
 
-                // demande et verifie la validite de l'id
                 int id = lireIdentifiantDeTacheExistante(taches, scanner);
 
                 LocalDate echeance = null;
@@ -322,13 +309,10 @@ public class Main {
             
             } else if (choix == RETIRER_ECHEANCE) {
 
-                // verifie si il y a des taches qui existe avant quoi que ce soit
-                if (taches.size() < 1) {
-                    System.out.println("\nAucune tâche crée pour l'instant");
+                if (signalerListeVide(taches)) {
                     continue;
                 }
 
-                // demande et verifie la validite de l'id
                 int id = lireIdentifiantDeTacheExistante(taches, scanner);
                 System.out.println();
 
@@ -355,6 +339,14 @@ public class Main {
         }
 
         scanner.close();
+    }
+
+    private static boolean signalerListeVide(ArrayList<Tache> taches) {
+        if (taches.isEmpty()) {
+            System.out.println("\nAucune tâche crée pour l'instant");
+            return true;
+        }
+        return false;
     }
 
     public static int lireIdentifiantDeTacheExistante( ArrayList<Tache> taches, Scanner scanner) {

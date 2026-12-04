@@ -21,7 +21,7 @@ public class GestionnaireDeTaches {
 
     // US-02 : Afficher la liste des taches
     public void afficherTaches(){
-        if (taches.size() == 0){
+        if (taches.isEmpty()){
             System.out.println("Aucune tâche crée pour l'instant");
         }
         else{
@@ -42,12 +42,18 @@ public class GestionnaireDeTaches {
         return null;
     }
 
-    // US-03 : marque une tâche existante comme terminée.
-    public Tache terminerTache(int id) {
+    // Renvoie la tâche qui a cet identifiant, ou lève une exception si elle n'existe pas.
+    private Tache trouverTacheExistante(int id) {
         Tache tache = trouverParId(id);
         if (tache == null) {
             throw new IllegalArgumentException("Aucune tâche avec l'identifiant " + id + ".");
         }
+        return tache;
+    }
+
+    // US-03 : marque une tâche existante comme terminée.
+    public Tache terminerTache(int id) {
+        Tache tache = trouverTacheExistante(id);
         if (tache.getStatut() == Statut.TERMINEE) {
             throw new IllegalStateException(
                     "La tâche " + id + " est déjà terminée. Aucune modification n'est nécessaire.");
@@ -59,10 +65,7 @@ public class GestionnaireDeTaches {
     // US-04 : modifie la priorité d'une tâche existante.
     // Renvoie false si la tâche avait déjà cette priorité.
     public boolean modifierPriorite(int id, String saisie) {
-        Tache tache = trouverParId(id);
-        if (tache == null) {
-            throw new IllegalArgumentException("Aucune tâche avec l'identifiant " + id + ".");
-        }
+        Tache tache = trouverTacheExistante(id);
         String priorite = normaliserPriorite(saisie);
         if (priorite == null) {
             throw new IllegalArgumentException("Priorité invalide. Choisissez " + Priorite.BASSE
@@ -93,11 +96,7 @@ public class GestionnaireDeTaches {
 
     // US-05 : attribuer une échéance à une tâche qui n'en a pas encore.
     public Tache attribuerEcheance(int id, LocalDate echeance) {
-        Tache tache = trouverParId(id);
-
-        if (tache == null) {
-            throw new IllegalArgumentException("Aucune tâche avec l'identifiant " + id + ".");
-        }
+        Tache tache = trouverTacheExistante(id);
 
         if (tache.getEcheance() != null) {
             throw new IllegalStateException("La tâche " + id + " a déjà une échéance (" + tache.getEcheance()
@@ -111,11 +110,7 @@ public class GestionnaireDeTaches {
     //US-06 : Modifier une échéance
     public Tache modifierEcheance(int id, LocalDate echeance){
 
-        Tache tache = trouverParId(id);
-
-        if (tache == null) {
-            throw new IllegalArgumentException("Aucune tâche avec l'identifiant " + id + ".");
-        }
+        Tache tache = trouverTacheExistante(id);
 
         tache.setEcheance(echeance);
         return tache;
@@ -124,11 +119,7 @@ public class GestionnaireDeTaches {
 
     // US-07 : retirer une echéance
     public Tache retirerEcheance(int id) {
-        Tache tache = trouverParId(id);
-
-        if (tache == null) {
-            throw new IllegalArgumentException("Aucune tâche avec l'identifiant " + id + ".");
-        }
+        Tache tache = trouverTacheExistante(id);
 
         if (tache.getEcheance() == null) {
             throw new IllegalStateException(
@@ -156,5 +147,3 @@ public class GestionnaireDeTaches {
 
 
 }
-
-
