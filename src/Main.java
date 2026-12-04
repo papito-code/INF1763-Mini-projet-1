@@ -201,9 +201,8 @@ public class Main {
                         + " ou " + Priorite.ELEVEE + ") : ");
                 String priorite = scanner.nextLine();
                 try {
-                    if (gestionnaire.modifierPriorite(id, priorite)) {
-                     
-                    } else {
+                    
+                   if (!gestionnaire.modifierPriorite(id, priorite)) {
                         System.out.println("La tâche " + id + " a déjà la priorité "
                                 + gestionnaire.trouverParId(id).getPriorite()
                                 + ". Aucune modification n'a été faite.");

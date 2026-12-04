@@ -98,3 +98,25 @@ int id = lireIdentifiantDeTacheExistante(taches, scanner);
 PR : (https://github.com/papito-code/INF1763-Mini-projet-1/pull/62)
 
 Ce que ça facilite : (Le nom dit maintenant que la méthode lit un identifiant et que cette tâche existe, donc on n'a plus à ouvrir la méthode pour le comprendre. ) 
+
+### R-10 : Code superflu (import et branche vide)
+
+Avant :
+```java
+if (gestionnaire.modifierPriorite(id, priorite)) {
+
+} else {
+    System.out.println("La tâche " + id + " a déjà la priorité " + ...);
+}
+```
+
+Après :
+```java
+if (!gestionnaire.modifierPriorite(id, priorite)) {
+    System.out.println("La tâche " + id + " a déjà la priorité " + ...);
+}
+```
+
+PR : (https://github.com/papito-code/INF1763-Mini-projet-1/pull/64)
+
+Ce que ça facilite : (La condition dit directement quand le message s'affiche, donc on n'a plus à lire un `if` vide avant de trouver le `else`.)
