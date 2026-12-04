@@ -89,21 +89,23 @@ public class Main {
                     while (priorite == null) {
                         // On accepte le numéro ou le nom : le numéro évite les problèmes
                         // d'accents dans la console Windows.
-                        System.out.print("Priorité (1 = Basse, 2 = Normale, 3 = Élevée) [Entrée = Normale] : ");
+                        System.out.print("Priorité (1 = " + Priorite.BASSE + ", 2 = " + Priorite.NORMALE
+                                + ", 3 = " + Priorite.ELEVEE + ") [Entrée = " + Priorite.NORMALE + "] : ");
                         String saisie = scanner.nextLine().trim();
                         if (saisie.equalsIgnoreCase("annuler")) {
                             System.out.println("Ajout annulé.");
                             annulation = true;
                             break;
                         }
-                        if (saisie.isEmpty() || saisie.equals("2") || saisie.equalsIgnoreCase("normale")) {
-                            priorite = "Normale";
-                        } else if (saisie.equals("1") || saisie.equalsIgnoreCase("basse")) {
-                            priorite = "Basse";
-                        } else if (saisie.equals("3") || saisie.equalsIgnoreCase("élevée") || saisie.equalsIgnoreCase("elevee")) {
-                            priorite = "Élevée";
+                        if (saisie.isEmpty() || saisie.equals("2") || saisie.equalsIgnoreCase(Priorite.NORMALE)) {
+                            priorite = Priorite.NORMALE;
+                        } else if (saisie.equals("1") || saisie.equalsIgnoreCase(Priorite.BASSE)) {
+                            priorite = Priorite.BASSE;
+                        } else if (saisie.equals("3") || saisie.equalsIgnoreCase(Priorite.ELEVEE) || saisie.equalsIgnoreCase("elevee")) {
+                            priorite = Priorite.ELEVEE;
                         } else {
-                            System.out.println("Erreur : choisissez 1 (Basse), 2 (Normale) ou 3 (Élevée).");
+                            System.out.println("Erreur : choisissez 1 (" + Priorite.BASSE + "), 2 ("
+                                    + Priorite.NORMALE + ") ou 3 (" + Priorite.ELEVEE + ").");
                         }
                     }
 
@@ -121,9 +123,9 @@ public class Main {
                             }
                             if (saisie.isEmpty()) {
                                 echeanceValide = true;
-                            } else 
-                                try {
-                                    echeance = LocalDate.parse(saisie);
+                            } else {
+                                echeance = analyserDate(saisie);
+                                if (echeance != null) {
                                     echeanceValide = true;
                                     // Une date passée est acceptée (la tâche est en retard), mais on prévient
                                     // l'utilisateur.
@@ -131,10 +133,9 @@ public class Main {
                                         System.out.println(
                                                 "Attention : cette date d'échéance est déjà passée. La tâche sera quand même créée.");
                                     }
-                                } catch (DateTimeParseException e) {
-                                    System.out.println("Erreur : date invalide. Utilisez le format AAAA-MM-JJ avec une date qui existe.");
                                 }
                             }
+                        }
 
                     
                         // 4. Création de la tâche et confirmation
@@ -179,7 +180,7 @@ public class Main {
                 try {
                     Tache tache = gestionnaire.terminerTache(id);
                     System.out.println("La tâche " + id + " (« " + tache.getTitre()
-                            + " ») est maintenant terminée. Statut : À faire -> Terminée.");
+                            + " ») est maintenant terminée. Statut : " + Statut.A_FAIRE + " -> " + Statut.TERMINEE + ".");
                 } catch (IllegalArgumentException | IllegalStateException e) {
                     System.out.println(e.getMessage());
                 }
@@ -196,7 +197,8 @@ public class Main {
                 // demande et verifie la validite de l'id
                 int id = lireIdentifiantDeTacheExistante(taches, scanner);
 
-                System.out.print("Nouvelle priorité (Basse, Normale ou Élevée) : ");
+                System.out.print("Nouvelle priorité (" + Priorite.BASSE + ", " + Priorite.NORMALE
+                        + " ou " + Priorite.ELEVEE + ") : ");
                 String priorite = scanner.nextLine();
                 try {
                     if (gestionnaire.modifierPriorite(id, priorite)) {
@@ -240,11 +242,7 @@ public class Main {
                     if (saisie.isEmpty()) {
                         break;
                     }
-                    try {
-                        echeance = LocalDate.parse(saisie);
-                    } catch (DateTimeParseException e) {
-                        System.out.println("Erreur : date invalide. Utilisez le format AAAA-MM-JJ avec une date qui existe.");
-                    }
+                    echeance = analyserDate(saisie);
                 }
 
                 if (echeance == null) {
@@ -284,9 +282,9 @@ public class Main {
                             String saisie = scanner.nextLine().trim();
                             if (saisie.isEmpty()) {
                                 echeanceValide = true;
-                            } else 
-                                try {
-                                    echeance = LocalDate.parse(saisie);
+                            } else {
+                                echeance = analyserDate(saisie);
+                                if (echeance != null) {
                                     echeanceValide = true;
                                     // Une date passée est acceptée (la tâche est en retard), mais on prévient
                                     // l'utilisateur.
@@ -294,9 +292,8 @@ public class Main {
                                         System.out.println(
                                                 "\nAttention : cette date d'échéance est déjà passée. L'échéance sera quand même modifier.");
                                     }
-                                } catch (DateTimeParseException e) {
-                                    System.out.println("Erreur : date invalide. Utilisez le format AAAA-MM-JJ avec une date qui existe.");
                                 }
+                            }
                 }
 
                 System.out.println();
@@ -390,6 +387,16 @@ public class Main {
 
         return id;
 
+    }
+
+    // Renvoie la date saisie au format AAAA-MM-JJ, ou null après avoir signalé qu'elle est invalide.
+    private static LocalDate analyserDate(String saisie) {
+        try {
+            return LocalDate.parse(saisie);
+        } catch (DateTimeParseException e) {
+            System.out.println("Erreur : date invalide. Utilisez le format AAAA-MM-JJ avec une date qui existe.");
+            return null;
+        }
     }
 
 }

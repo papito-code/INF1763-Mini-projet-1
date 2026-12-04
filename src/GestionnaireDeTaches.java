@@ -48,11 +48,11 @@ public class GestionnaireDeTaches {
         if (tache == null) {
             throw new IllegalArgumentException("Aucune tâche avec l'identifiant " + id + ".");
         }
-        if (tache.getStatut().equals("Terminée")) {
+        if (tache.getStatut() == Statut.TERMINEE) {
             throw new IllegalStateException(
                     "La tâche " + id + " est déjà terminée. Aucune modification n'est nécessaire.");
         }
-        tache.setStatut("Terminée");
+        tache.setStatut(Statut.TERMINEE);
         return tache;
     }
 
@@ -65,7 +65,8 @@ public class GestionnaireDeTaches {
         }
         String priorite = normaliserPriorite(saisie);
         if (priorite == null) {
-            throw new IllegalArgumentException("Priorité invalide. Choisissez Basse, Normale ou Élevée.");
+            throw new IllegalArgumentException("Priorité invalide. Choisissez " + Priorite.BASSE
+                    + ", " + Priorite.NORMALE + " ou " + Priorite.ELEVEE + ".");
         }
         if (tache.getPriorite().equals(priorite)) {
             return false;
@@ -83,9 +84,9 @@ public class GestionnaireDeTaches {
                 .replaceAll("\\p{M}", "")
                 .toLowerCase();
         switch (texte) {
-            case "basse":   return "Basse";
-            case "normale": return "Normale";
-            case "elevee":  return "Élevée";
+            case "basse":   return Priorite.BASSE;
+            case "normale": return Priorite.NORMALE;
+            case "elevee":  return Priorite.ELEVEE;
             default:        return null;
         }
     }

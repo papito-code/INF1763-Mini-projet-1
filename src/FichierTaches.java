@@ -80,7 +80,7 @@ public class FichierTaches {
         }
 
         String priorite = champs[2];
-        if (!priorite.equals("Basse") && !priorite.equals("Normale") && !priorite.equals("Élevée")) {
+        if (!Priorite.estValide(priorite)) {
             throw new IllegalArgumentException("ligne " + numero + ", priorité invalide");
         }
 
@@ -93,8 +93,8 @@ public class FichierTaches {
             }
         }
 
-        String statut = champs[4];
-        if (!statut.equals("À faire") && !statut.equals("Terminée")) {
+        Statut statut = Statut.depuisLibelle(champs[4]);
+        if (statut == null) {
             throw new IllegalArgumentException("ligne " + numero + ", statut invalide");
         }
 
