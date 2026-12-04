@@ -1,6 +1,6 @@
+import java.text.Normalizer;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.text.Normalizer;
 
 public class GestionnaireDeTaches {
 
@@ -26,7 +26,7 @@ public class GestionnaireDeTaches {
         }
         else{
             for (Tache tache : taches){
-                tache.printTache();
+                tache.afficherTache();
                 System.out.println();
             }
         }
