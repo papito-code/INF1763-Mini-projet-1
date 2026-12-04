@@ -92,47 +92,8 @@ public class Main {
                 attribuerEcheance(scanner, gestionnaire);
 
             } else if (choix == MODIFIER_ECHEANCE) {
-                if (signalerListeVide(taches)) {
-                    continue;
-                }
+                modifierEcheance(scanner, gestionnaire);
 
-                System.out.println();
-
-                int id = lireIdentifiantDeTacheExistante(taches, scanner);
-
-                LocalDate echeance = null;
-                boolean echeanceValide = false;
-                while (!echeanceValide) {
-                            System.out.print("Nouvelle Échéance: (AAAA-MM-JJ) [Entrée = aucune] : ");
-                            String saisie = scanner.nextLine().trim();
-                            if (saisie.isEmpty()) {
-                                echeanceValide = true;
-                            } else {
-                                echeance = analyserDate(saisie);
-                                if (echeance != null) {
-                                    echeanceValide = true;
-                                    // Une date passée est acceptée (la tâche est en retard), mais on prévient
-                                    // l'utilisateur.
-                                    if (echeance.isBefore(LocalDate.now())) {
-                                        System.out.println(
-                                                "\nAttention : cette date d'échéance est déjà passée. L'échéance sera quand même modifier.");
-                                    }
-                                }
-                            }
-                }
-
-                System.out.println();
-
-                try {
-                    Tache tache = gestionnaire.modifierEcheance(id, echeance);
-                    System.out.println("La tâche " + id + " (« " + tache.getTitre()
-                            + " ») a maintenant pour nouvelle echeance : " + (tache.getEcheance() == null ? "aucune écheance": tache.getEcheance()));
-                } catch (IllegalArgumentException | IllegalStateException e) {
-                    System.out.println(e.getMessage());
-                }
-
-                
-            
             } else if (choix == RETIRER_ECHEANCE) {
 
                 if (signalerListeVide(taches)) {
@@ -358,6 +319,49 @@ public class Main {
             gestionnaire.attribuerEcheance(id, echeance);
             System.out.println("La tâche " + id + " (« " + tache.getTitre()
                     + " ») a maintenant l'échéance " + echeance + ".");
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+    private static void modifierEcheance(Scanner scanner, GestionnaireDeTaches gestionnaire) {
+        ArrayList<Tache> taches = gestionnaire.getTaches();
+
+        if (signalerListeVide(taches)) {
+            return;
+        }
+
+        System.out.println();
+
+        int id = lireIdentifiantDeTacheExistante(taches, scanner);
+
+        LocalDate echeance = null;
+        boolean echeanceValide = false;
+        while (!echeanceValide) {
+                    System.out.print("Nouvelle Échéance: (AAAA-MM-JJ) [Entrée = aucune] : ");
+                    String saisie = scanner.nextLine().trim();
+                    if (saisie.isEmpty()) {
+                        echeanceValide = true;
+                    } else {
+                        echeance = analyserDate(saisie);
+                        if (echeance != null) {
+                            echeanceValide = true;
+                            // Une date passée est acceptée (la tâche est en retard), mais on prévient
+                            // l'utilisateur.
+                            if (echeance.isBefore(LocalDate.now())) {
+                                System.out.println(
+                                        "\nAttention : cette date d'échéance est déjà passée. L'échéance sera quand même modifier.");
+                            }
+                        }
+                    }
+        }
+
+        System.out.println();
+
+        try {
+            Tache tache = gestionnaire.modifierEcheance(id, echeance);
+            System.out.println("La tâche " + id + " (« " + tache.getTitre()
+                    + " ») a maintenant pour nouvelle echeance : " + (tache.getEcheance() == null ? "aucune écheance": tache.getEcheance()));
         } catch (IllegalArgumentException | IllegalStateException e) {
             System.out.println(e.getMessage());
         }
