@@ -90,21 +90,23 @@ public class Main {
                     while (priorite == null) {
                         // On accepte le numéro ou le nom : le numéro évite les problèmes
                         // d'accents dans la console Windows.
-                        System.out.print("Priorité (1 = Basse, 2 = Normale, 3 = Élevée) [Entrée = Normale] : ");
+                        System.out.print("Priorité (1 = " + Priorite.BASSE + ", 2 = " + Priorite.NORMALE
+                                + ", 3 = " + Priorite.ELEVEE + ") [Entrée = " + Priorite.NORMALE + "] : ");
                         String saisie = scanner.nextLine().trim();
                         if (saisie.equalsIgnoreCase("annuler")) {
                             System.out.println("Ajout annulé.");
                             annulation = true;
                             break;
                         }
-                        if (saisie.isEmpty() || saisie.equals("2") || saisie.equalsIgnoreCase("normale")) {
-                            priorite = "Normale";
-                        } else if (saisie.equals("1") || saisie.equalsIgnoreCase("basse")) {
-                            priorite = "Basse";
-                        } else if (saisie.equals("3") || saisie.equalsIgnoreCase("élevée") || saisie.equalsIgnoreCase("elevee")) {
-                            priorite = "Élevée";
+                        if (saisie.isEmpty() || saisie.equals("2") || saisie.equalsIgnoreCase(Priorite.NORMALE)) {
+                            priorite = Priorite.NORMALE;
+                        } else if (saisie.equals("1") || saisie.equalsIgnoreCase(Priorite.BASSE)) {
+                            priorite = Priorite.BASSE;
+                        } else if (saisie.equals("3") || saisie.equalsIgnoreCase(Priorite.ELEVEE) || saisie.equalsIgnoreCase("elevee")) {
+                            priorite = Priorite.ELEVEE;
                         } else {
-                            System.out.println("Erreur : choisissez 1 (Basse), 2 (Normale) ou 3 (Élevée).");
+                            System.out.println("Erreur : choisissez 1 (" + Priorite.BASSE + "), 2 ("
+                                    + Priorite.NORMALE + ") ou 3 (" + Priorite.ELEVEE + ").");
                         }
                     }
 
@@ -197,7 +199,8 @@ public class Main {
                 // demande et verifie la validite de l'id
                 int id = askId(taches, scanner);
 
-                System.out.print("Nouvelle priorité (Basse, Normale ou Élevée) : ");
+                System.out.print("Nouvelle priorité (" + Priorite.BASSE + ", " + Priorite.NORMALE
+                        + " ou " + Priorite.ELEVEE + ") : ");
                 String priorite = scanner.nextLine();
                 try {
                     if (gestionnaire.modifierPriorite(id, priorite)) {

@@ -41,3 +41,44 @@ Créer une Issue par refactoring retenu et reprendre son identifiant dans la bra
 ## Extraits avant/après
 
 Pour au moins quatre refactorings réalisés, ajouter un court extrait avant et après, le lien vers la PR et une phrase sur ce que le changement facilite.
+
+### R1 — Centraliser les libellés de priorité
+
+**Avant** — `GestionnaireDeTaches.java` et `FichierTaches.java` répétaient le libellé de chaque priorité.
+
+```java
+// GestionnaireDeTaches.java, dans normaliserPriorite
+case "basse":   return "Basse";
+
+// FichierTaches.java, dans ligneEnTache
+if (!priorite.equals("Basse") && !priorite.equals("Normale") && !priorite.equals("Élevée")) {
+    throw new IllegalArgumentException("ligne " + numero + ", priorité invalide");
+}
+```
+
+**Après** — `Priorite.java` définit les libellés et la validation utilisée à la lecture du CSV.
+
+```java
+// Priorite.java
+static final String BASSE = "Basse";
+static final String NORMALE = "Normale";
+static final String ELEVEE = "Élevée";
+
+static boolean estValide(String libelle) {
+    return BASSE.equals(libelle) || NORMALE.equals(libelle) || ELEVEE.equals(libelle);
+}
+
+// GestionnaireDeTaches.java, dans normaliserPriorite
+case "basse":   return Priorite.BASSE;
+
+// FichierTaches.java, dans ligneEnTache
+if (!Priorite.estValide(priorite)) {
+    throw new IllegalArgumentException("ligne " + numero + ", priorité invalide");
+}
+```
+
+La console, la normalisation et la lecture du CSV utilisent les mêmes libellés, ce qui évite qu'une valeur acceptée en console soit rejetée au rechargement à cause d'un libellé incohérent.
+
+Les 12 scénarios rejoués avec `bash verification/rejouer.sh` donnent des sorties identiques aux références.
+
+Lien vers la PR à ajouter après son ouverture.

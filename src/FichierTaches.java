@@ -80,7 +80,7 @@ public class FichierTaches {
         }
 
         String priorite = champs[2];
-        if (!priorite.equals("Basse") && !priorite.equals("Normale") && !priorite.equals("Élevée")) {
+        if (!Priorite.estValide(priorite)) {
             throw new IllegalArgumentException("ligne " + numero + ", priorité invalide");
         }
 
