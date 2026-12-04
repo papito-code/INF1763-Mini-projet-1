@@ -41,3 +41,24 @@ Créer une Issue par refactoring retenu et reprendre son identifiant dans la bra
 ## Extraits avant/après
 
 Pour au moins quatre refactorings réalisés, ajouter un court extrait avant et après, le lien vers la PR et une phrase sur ce que le changement facilite.
+### R-10 : Code superflu (import et branche vide)
+
+Avant :
+```java
+if (gestionnaire.modifierPriorite(id, priorite)) {
+
+} else {
+    System.out.println("La tâche " + id + " a déjà la priorité " + ...);
+}
+```
+
+Après :
+```java
+if (!gestionnaire.modifierPriorite(id, priorite)) {
+    System.out.println("La tâche " + id + " a déjà la priorité " + ...);
+}
+```
+
+PR : (https://github.com/papito-code/INF1763-Mini-projet-1/pull/64)
+
+Ce que ça facilite : (La condition dit directement quand le message s'affiche, donc on n'a plus à lire un `if` vide avant de trouver le `else`.)
