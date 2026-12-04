@@ -95,21 +95,7 @@ public class Main {
                 modifierEcheance(scanner, gestionnaire);
 
             } else if (choix == RETIRER_ECHEANCE) {
-
-                if (signalerListeVide(taches)) {
-                    continue;
-                }
-
-                int id = lireIdentifiantDeTacheExistante(taches, scanner);
-                System.out.println();
-
-                try {
-                    Tache tache = gestionnaire.retirerEcheance(id);
-                    System.out.println("La tâche " + id + " (« " + tache.getTitre()
-                            + " ») est maintenant sans échéance. Échéance : Aucune.");
-                } catch (IllegalArgumentException | IllegalStateException e) {
-                    System.out.println(e.getMessage());
-                }
+                retirerEcheance(scanner, gestionnaire);
 
             } else if (choix == SAUVEGARDER) {
                 System.out.println();
@@ -362,6 +348,25 @@ public class Main {
             Tache tache = gestionnaire.modifierEcheance(id, echeance);
             System.out.println("La tâche " + id + " (« " + tache.getTitre()
                     + " ») a maintenant pour nouvelle echeance : " + (tache.getEcheance() == null ? "aucune écheance": tache.getEcheance()));
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+    private static void retirerEcheance(Scanner scanner, GestionnaireDeTaches gestionnaire) {
+        ArrayList<Tache> taches = gestionnaire.getTaches();
+
+        if (signalerListeVide(taches)) {
+            return;
+        }
+
+        int id = lireIdentifiantDeTacheExistante(taches, scanner);
+        System.out.println();
+
+        try {
+            Tache tache = gestionnaire.retirerEcheance(id);
+            System.out.println("La tâche " + id + " (« " + tache.getTitre()
+                    + " ») est maintenant sans échéance. Échéance : Aucune.");
         } catch (IllegalArgumentException | IllegalStateException e) {
             System.out.println(e.getMessage());
         }
