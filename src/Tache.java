@@ -58,7 +58,7 @@ public class Tache {
             );
     }
 
-    public void removeEcheance(){
+    public void retirerEcheance(){
         this.echeance = null;
     }
 

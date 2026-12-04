@@ -134,7 +134,7 @@ public class GestionnaireDeTaches {
                     "La tâche " + id + " n'a déjà pas d'échéance.");
         }
 
-        tache.removeEcheance();
+        tache.retirerEcheance();
 
         return tache;
         
