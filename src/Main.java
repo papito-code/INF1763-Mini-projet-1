@@ -174,7 +174,7 @@ public class Main {
                     continue;
                 }
 
-                int id = askId(taches, scanner);
+                int id = lireIdentifiantDeTacheExistante(taches, scanner);
 
                 try {
                     Tache tache = gestionnaire.terminerTache(id);
@@ -194,7 +194,7 @@ public class Main {
                 }
 
                 // demande et verifie la validite de l'id
-                int id = askId(taches, scanner);
+                int id = lireIdentifiantDeTacheExistante(taches, scanner);
 
                 System.out.print("Nouvelle priorité (Basse, Normale ou Élevée) : ");
                 String priorite = scanner.nextLine();
@@ -222,7 +222,7 @@ public class Main {
                 System.out.println();
 
                 // demande et verifie la validite de l'id
-                int id = askId(taches, scanner);
+                int id = lireIdentifiantDeTacheExistante(taches, scanner);
 
                 // On refuse avant de demander la date si la tâche a déjà une échéance.
                 Tache tache = gestionnaire.trouverParId(id);
@@ -275,7 +275,7 @@ public class Main {
                 System.out.println();
 
                 // demande et verifie la validite de l'id
-                int id = askId(taches, scanner);
+                int id = lireIdentifiantDeTacheExistante(taches, scanner);
 
                 LocalDate echeance = null;
                 boolean echeanceValide = false;
@@ -321,7 +321,7 @@ public class Main {
                 }
 
                 // demande et verifie la validite de l'id
-                int id = askId(taches, scanner);
+                int id = lireIdentifiantDeTacheExistante(taches, scanner);
                 System.out.println();
 
                 try {
@@ -350,7 +350,7 @@ public class Main {
         scanner.close();
     }
 
-    public static int askId( ArrayList<Tache> taches, Scanner scanner) {
+    public static int lireIdentifiantDeTacheExistante( ArrayList<Tache> taches, Scanner scanner) {
 
 
 
