@@ -149,6 +149,64 @@ Les 12 scénarios rejoués donnent les mêmes sorties que les références. Une 
 
 Lien vers la PR à ajouter après son ouverture.
 
+### R6 — Extraire l’interaction avec l’utilisateur dans `InterfaceConsole`
+
+**Avant** — `Main.main` (428 lignes dans `Main.java`) enchaînait le démarrage, le menu et le traitement complet de chaque option dans une seule boucle.
+
+```java
+// Main.java, dans main
+while (true) {
+    ArrayList<Tache> taches = gestionnaire.getTaches();
+    System.out.print(/* texte du menu */);
+    // ... lecture du choix
+    if (choix == AJOUTER_TACHE) {
+        // ... une centaine de lignes de saisies et d'affichages
+    } else if (choix == TERMINER_TACHE) {
+        if (signalerListeVide(taches)) {
+            continue;
+        }
+        int id = lireIdentifiantDeTacheExistante(taches, scanner);
+        // ...
+    } else if (choix == MODIFIER_PRIORITE) {
+        // ... et ainsi de suite jusqu'à QUITTER
+```
+
+**Après** — `Main.main` (45 lignes dans `Main.java`) prépare le clavier, charge les données et démarre l’interface. `InterfaceConsole` contient le menu, une méthode par option et les aides à la saisie.
+
+```java
+// Main.java, fin de main
+new InterfaceConsole(scanner, gestionnaire, fichier).demarrer();
+
+scanner.close();
+```
+
+```java
+// InterfaceConsole.java
+public void demarrer() {
+    while (true) {
+        // ... affichage du menu et lecture du choix
+        if (choix == AJOUTER_TACHE) {
+            ajouterTache();
+        } else if (choix == AFFICHER_TACHES) {
+            afficherTaches(gestionnaire.getTaches());
+        } else if (choix == TERMINER_TACHE) {
+            terminerTache();
+        // ...
+        } else if (choix == QUITTER) {
+            System.out.println();
+            System.out.println("Au revoir !");
+            break;
+        }
+```
+
+L’interaction avec l’utilisateur se trouve dans `InterfaceConsole`, la gestion des tâches dans `GestionnaireDeTaches` et la lecture ou l’écriture du fichier dans `FichierTaches`.
+
+Les 12 scénarios rejoués donnent les mêmes sorties que les références. Une comparaison avec v1.0.0 en cas d’échec d’écriture a également donné des sorties identiques.
+
+PR : à compléter
+
+Ce que ça facilite : ajouter une nouvelle option au menu, par exemple l’export Excel, ne demandera qu’une méthode dans `InterfaceConsole`, une constante et une ligne dans l’aiguillage de `demarrer()`, sans relire le traitement des autres options.
+
 ### R9 — Extraire le contrôle de liste vide
 
 **Avant** — Les options 3 à 7 de `Main.java` répétaient le même contrôle.
