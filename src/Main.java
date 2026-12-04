@@ -122,9 +122,9 @@ public class Main {
                             }
                             if (saisie.isEmpty()) {
                                 echeanceValide = true;
-                            } else 
-                                try {
-                                    echeance = LocalDate.parse(saisie);
+                            } else {
+                                echeance = analyserDate(saisie);
+                                if (echeance != null) {
                                     echeanceValide = true;
                                     // Une date passée est acceptée (la tâche est en retard), mais on prévient
                                     // l'utilisateur.
@@ -132,10 +132,9 @@ public class Main {
                                         System.out.println(
                                                 "Attention : cette date d'échéance est déjà passée. La tâche sera quand même créée.");
                                     }
-                                } catch (DateTimeParseException e) {
-                                    System.out.println("Erreur : date invalide. Utilisez le format AAAA-MM-JJ avec une date qui existe.");
                                 }
                             }
+                        }
 
                     
                         // 4. Création de la tâche et confirmation
@@ -241,11 +240,7 @@ public class Main {
                     if (saisie.isEmpty()) {
                         break;
                     }
-                    try {
-                        echeance = LocalDate.parse(saisie);
-                    } catch (DateTimeParseException e) {
-                        System.out.println("Erreur : date invalide. Utilisez le format AAAA-MM-JJ avec une date qui existe.");
-                    }
+                    echeance = analyserDate(saisie);
                 }
 
                 if (echeance == null) {
@@ -285,9 +280,9 @@ public class Main {
                             String saisie = scanner.nextLine().trim();
                             if (saisie.isEmpty()) {
                                 echeanceValide = true;
-                            } else 
-                                try {
-                                    echeance = LocalDate.parse(saisie);
+                            } else {
+                                echeance = analyserDate(saisie);
+                                if (echeance != null) {
                                     echeanceValide = true;
                                     // Une date passée est acceptée (la tâche est en retard), mais on prévient
                                     // l'utilisateur.
@@ -295,9 +290,8 @@ public class Main {
                                         System.out.println(
                                                 "\nAttention : cette date d'échéance est déjà passée. L'échéance sera quand même modifier.");
                                     }
-                                } catch (DateTimeParseException e) {
-                                    System.out.println("Erreur : date invalide. Utilisez le format AAAA-MM-JJ avec une date qui existe.");
                                 }
+                            }
                 }
 
                 System.out.println();
@@ -391,6 +385,16 @@ public class Main {
 
         return id;
 
+    }
+
+    // Renvoie la date saisie au format AAAA-MM-JJ, ou null après avoir signalé qu'elle est invalide.
+    private static LocalDate analyserDate(String saisie) {
+        try {
+            return LocalDate.parse(saisie);
+        } catch (DateTimeParseException e) {
+            System.out.println("Erreur : date invalide. Utilisez le format AAAA-MM-JJ avec une date qui existe.");
+            return null;
+        }
     }
 
 }
