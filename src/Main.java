@@ -98,14 +98,7 @@ public class Main {
                 retirerEcheance(scanner, gestionnaire);
 
             } else if (choix == SAUVEGARDER) {
-                System.out.println();
-                try {
-                    int nombreTaches = fichier.sauvegarder(taches);
-                    System.out.println("Sauvegarde réussie : " + nombreTaches + " tâche(s) enregistrée(s).");
-                } catch (IOException e) {
-                    System.out.println("Échec de la sauvegarde : Impossible d'écrire dans taches.csv ("
-                            + e.getMessage() + "). Vos données n'ont pas été sauvegardées.");
-                }
+                sauvegarder(fichier, gestionnaire);
 
             } else if (choix == QUITTER) {
                 System.out.println();
@@ -369,6 +362,19 @@ public class Main {
                     + " ») est maintenant sans échéance. Échéance : Aucune.");
         } catch (IllegalArgumentException | IllegalStateException e) {
             System.out.println(e.getMessage());
+        }
+    }
+
+    private static void sauvegarder(FichierTaches fichier, GestionnaireDeTaches gestionnaire) {
+        ArrayList<Tache> taches = gestionnaire.getTaches();
+
+        System.out.println();
+        try {
+            int nombreTaches = fichier.sauvegarder(taches);
+            System.out.println("Sauvegarde réussie : " + nombreTaches + " tâche(s) enregistrée(s).");
+        } catch (IOException e) {
+            System.out.println("Échec de la sauvegarde : Impossible d'écrire dans taches.csv ("
+                    + e.getMessage() + "). Vos données n'ont pas été sauvegardées.");
         }
     }
 
