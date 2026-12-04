@@ -19,19 +19,6 @@ public class GestionnaireDeTaches {
         return taches;
     }
 
-    // US-02 : Afficher la liste des taches
-    public void afficherTaches(){
-        if (taches.size() == 0){
-            System.out.println("Aucune tâche crée pour l'instant");
-        }
-        else{
-            for (Tache tache : taches){
-                tache.afficherTache();
-                System.out.println();
-            }
-        }
-    }
-
     // Renvoie la tâche qui a cet identifiant, ou null si elle n'existe pas.
     public Tache trouverParId(int id) {
         for (Tache tache : taches) {
@@ -101,7 +88,7 @@ public class GestionnaireDeTaches {
 
         if (tache.getEcheance() != null) {
             throw new IllegalStateException("La tâche " + id + " a déjà une échéance (" + tache.getEcheance()
-                    + "). Utilisez l'option 6 pour la modifier.");
+                    + ").");
         }
 
         tache.setEcheance(echeance);

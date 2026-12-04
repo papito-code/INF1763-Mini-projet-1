@@ -48,16 +48,6 @@ public class Tache {
         this.statut = statut;
     }
 
-    //afficher une tache et ses propriétés
-    public void afficherTache(){
-        System.out.println("Tâche " +id+ " : "
-            + "\nTitre : " + titre
-            +  "\nPriorite : " + priorite
-            + "\nDate d'échéance : " + (echeance == null ? "Aucune" : echeance)
-            + "\nStatut : " + statut
-            );
-    }
-
     public void retirerEcheance(){
         this.echeance = null;
     }

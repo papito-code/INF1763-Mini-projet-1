@@ -164,7 +164,7 @@ public class Main {
             //choix 2 : Afficher les taches
             } else if (choix == 2) {
                 System.out.println();
-                gestionnaire.afficherTaches();
+                afficherTaches(taches);
 
             //choix == 3 terminer une tache
             } else if (choix == 3) {
@@ -331,8 +331,14 @@ public class Main {
 
             //choix 8 : sauvegarder
             }else if (choix == 8) {
-                  System.out.println();
-                  fichier.sauvegarder( gestionnaire.getTaches() );
+                System.out.println();
+                try {
+                    int nombreTaches = fichier.sauvegarder(taches);
+                    System.out.println("Sauvegarde réussie : " + nombreTaches + " tâche(s) enregistrée(s).");
+                } catch (IOException e) {
+                    System.out.println("Échec de la sauvegarde : Impossible d'écrire dans taches.csv ("
+                            + e.getMessage() + "). Vos données n'ont pas été sauvegardées.");
+                }
 
             } else if (choix == 9) {
                 System.out.println();
@@ -345,6 +351,23 @@ public class Main {
         }
 
         scanner.close();
+    }
+
+    private static void afficherTaches(ArrayList<Tache> taches) {
+        if (taches.isEmpty()) {
+            System.out.println("Aucune tâche crée pour l'instant");
+            return;
+        }
+
+        for (Tache tache : taches) {
+            LocalDate echeance = tache.getEcheance();
+            System.out.println("Tâche " + tache.getId() + " : "
+                    + "\nTitre : " + tache.getTitre()
+                    + "\nPriorite : " + tache.getPriorite()
+                    + "\nDate d'échéance : " + (echeance == null ? "Aucune" : echeance)
+                    + "\nStatut : " + tache.getStatut());
+            System.out.println();
+        }
     }
 
     public static int lireIdentifiantDeTacheExistante( ArrayList<Tache> taches, Scanner scanner) {
