@@ -93,8 +93,8 @@ public class FichierTaches {
             }
         }
 
-        String statut = champs[4];
-        if (!statut.equals("À faire") && !statut.equals("Terminée")) {
+        Statut statut = Statut.depuisLibelle(champs[4]);
+        if (statut == null) {
             throw new IllegalArgumentException("ligne " + numero + ", statut invalide");
         }
 

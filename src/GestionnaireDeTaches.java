@@ -48,11 +48,11 @@ public class GestionnaireDeTaches {
         if (tache == null) {
             throw new IllegalArgumentException("Aucune tâche avec l'identifiant " + id + ".");
         }
-        if (tache.getStatut().equals("Terminée")) {
+        if (tache.getStatut() == Statut.TERMINEE) {
             throw new IllegalStateException(
                     "La tâche " + id + " est déjà terminée. Aucune modification n'est nécessaire.");
         }
-        tache.setStatut("Terminée");
+        tache.setStatut(Statut.TERMINEE);
         return tache;
     }
 

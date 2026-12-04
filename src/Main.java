@@ -181,7 +181,7 @@ public class Main {
                 try {
                     Tache tache = gestionnaire.terminerTache(id);
                     System.out.println("La tâche " + id + " (« " + tache.getTitre()
-                            + " ») est maintenant terminée. Statut : À faire -> Terminée.");
+                            + " ») est maintenant terminée. Statut : " + Statut.A_FAIRE + " -> " + Statut.TERMINEE + ".");
                 } catch (IllegalArgumentException | IllegalStateException e) {
                     System.out.println(e.getMessage());
                 }
