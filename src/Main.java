@@ -89,50 +89,7 @@ public class Main {
                 modifierPriorite(scanner, gestionnaire);
 
             } else if (choix == ATTRIBUER_ECHEANCE) {
-
-                if (signalerListeVide(taches)) {
-                    continue;
-                }
-
-                System.out.println();
-
-                int id = lireIdentifiantDeTacheExistante(taches, scanner);
-
-                // On refuse avant de demander la date si la tâche a déjà une échéance.
-                Tache tache = gestionnaire.trouverParId(id);
-                if (tache.getEcheance() != null) {
-                    System.out.println("La tâche " + id + " a déjà une échéance (" + tache.getEcheance()
-                            + "). Utilisez l'option " + MODIFIER_ECHEANCE + " pour la modifier.");
-                    continue;
-                }
-
-                // La date est redemandée tant qu'elle est invalide. Entrée seule annule.
-                LocalDate echeance = null;
-                while (echeance == null) {
-                    System.out.print("Échéance (AAAA-MM-JJ) [Entrée = annuler] : ");
-                    String saisie = scanner.nextLine().trim();
-                    if (saisie.isEmpty()) {
-                        break;
-                    }
-                    echeance = analyserDate(saisie);
-                }
-
-                if (echeance == null) {
-                    System.out.println("Attribution annulée. Aucune échéance n'a été attribuée.");
-                    continue;
-                }
-
-                if (echeance.isBefore(LocalDate.now())) {
-                    System.out.println("Attention : cette date d'échéance est déjà passée. Elle sera quand même attribuée.");
-                }
-
-                try {
-                    gestionnaire.attribuerEcheance(id, echeance);
-                    System.out.println("La tâche " + id + " (« " + tache.getTitre()
-                            + " ») a maintenant l'échéance " + echeance + ".");
-                } catch (IllegalArgumentException | IllegalStateException e) {
-                    System.out.println(e.getMessage());
-                }
+                attribuerEcheance(scanner, gestionnaire);
 
             } else if (choix == MODIFIER_ECHEANCE) {
                 if (signalerListeVide(taches)) {
@@ -354,6 +311,54 @@ public class Main {
                         + ". Aucune modification n'a été faite.");
             }
         } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+    private static void attribuerEcheance(Scanner scanner, GestionnaireDeTaches gestionnaire) {
+        ArrayList<Tache> taches = gestionnaire.getTaches();
+
+        if (signalerListeVide(taches)) {
+            return;
+        }
+
+        System.out.println();
+
+        int id = lireIdentifiantDeTacheExistante(taches, scanner);
+
+        // On refuse avant de demander la date si la tâche a déjà une échéance.
+        Tache tache = gestionnaire.trouverParId(id);
+        if (tache.getEcheance() != null) {
+            System.out.println("La tâche " + id + " a déjà une échéance (" + tache.getEcheance()
+                    + "). Utilisez l'option " + MODIFIER_ECHEANCE + " pour la modifier.");
+            return;
+        }
+
+        // La date est redemandée tant qu'elle est invalide. Entrée seule annule.
+        LocalDate echeance = null;
+        while (echeance == null) {
+            System.out.print("Échéance (AAAA-MM-JJ) [Entrée = annuler] : ");
+            String saisie = scanner.nextLine().trim();
+            if (saisie.isEmpty()) {
+                break;
+            }
+            echeance = analyserDate(saisie);
+        }
+
+        if (echeance == null) {
+            System.out.println("Attribution annulée. Aucune échéance n'a été attribuée.");
+            return;
+        }
+
+        if (echeance.isBefore(LocalDate.now())) {
+            System.out.println("Attention : cette date d'échéance est déjà passée. Elle sera quand même attribuée.");
+        }
+
+        try {
+            gestionnaire.attribuerEcheance(id, echeance);
+            System.out.println("La tâche " + id + " (« " + tache.getTitre()
+                    + " ») a maintenant l'échéance " + echeance + ".");
+        } catch (IllegalArgumentException | IllegalStateException e) {
             System.out.println(e.getMessage());
         }
     }
