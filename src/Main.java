@@ -83,21 +83,8 @@ public class Main {
                 afficherTaches(taches);
 
             } else if (choix == TERMINER_TACHE) {
+                terminerTache(scanner, gestionnaire);
 
-                if (signalerListeVide(taches)) {
-                    continue;
-                }
-
-                int id = lireIdentifiantDeTacheExistante(taches, scanner);
-
-                try {
-                    Tache tache = gestionnaire.terminerTache(id);
-                    System.out.println("La tâche " + id + " (« " + tache.getTitre()
-                            + " ») est maintenant terminée. Statut : " + Statut.A_FAIRE + " -> " + Statut.TERMINEE + ".");
-                } catch (IllegalArgumentException | IllegalStateException e) {
-                    System.out.println(e.getMessage());
-                }
-            
             } else if (choix == MODIFIER_PRIORITE) {
 
                 if (signalerListeVide(taches)) {
@@ -345,6 +332,24 @@ public class Main {
                     System.out.println();
                 }
             }
+        }
+    }
+
+    private static void terminerTache(Scanner scanner, GestionnaireDeTaches gestionnaire) {
+        ArrayList<Tache> taches = gestionnaire.getTaches();
+
+        if (signalerListeVide(taches)) {
+            return;
+        }
+
+        int id = lireIdentifiantDeTacheExistante(taches, scanner);
+
+        try {
+            Tache tache = gestionnaire.terminerTache(id);
+            System.out.println("La tâche " + id + " (« " + tache.getTitre()
+                    + " ») est maintenant terminée. Statut : " + Statut.A_FAIRE + " -> " + Statut.TERMINEE + ".");
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            System.out.println(e.getMessage());
         }
     }
 
