@@ -22,15 +22,15 @@ public class FichierTaches {
     }
 
     public void sauvegarder(ArrayList<Tache> taches) {
-        ArrayList<String> saves = new ArrayList<>();
+        ArrayList<String> lignesCsv = new ArrayList<>();
 
         for (Tache tache : taches) {
-            saves.add(tacheEnLigne(tache));
+            lignesCsv.add(tacheEnLigne(tache));
         }
 
         try {
-            Files.write(CHEMIN, saves, StandardCharsets.UTF_8);
-            System.out.println("Sauvegarde réussie : " + saves.size() + " tâche(s) enregistrée(s).");
+            Files.write(CHEMIN, lignesCsv, StandardCharsets.UTF_8);
+            System.out.println("Sauvegarde réussie : " + lignesCsv.size() + " tâche(s) enregistrée(s).");
         } catch (IOException e) {
             System.out.println("Échec de la sauvegarde : Impossible d'écrire dans taches.csv ("
                     + e.getMessage() + "). Vos données n'ont pas été sauvegardées.");
@@ -80,7 +80,7 @@ public class FichierTaches {
         }
 
         String priorite = champs[2];
-        if (!priorite.equals("Basse") && !priorite.equals("Normale") && !priorite.equals("Élevée")) {
+        if (!Priorite.estValide(priorite)) {
             throw new IllegalArgumentException("ligne " + numero + ", priorité invalide");
         }
 
@@ -93,8 +93,8 @@ public class FichierTaches {
             }
         }
 
-        String statut = champs[4];
-        if (!statut.equals("À faire") && !statut.equals("Terminée")) {
+        Statut statut = Statut.depuisLibelle(champs[4]);
+        if (statut == null) {
             throw new IllegalArgumentException("ligne " + numero + ", statut invalide");
         }
 

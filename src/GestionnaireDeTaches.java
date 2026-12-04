@@ -1,6 +1,6 @@
+import java.text.Normalizer;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.text.Normalizer;
 
 public class GestionnaireDeTaches {
 
@@ -26,7 +26,7 @@ public class GestionnaireDeTaches {
         }
         else{
             for (Tache tache : taches){
-                tache.printTache();
+                tache.afficherTache();
                 System.out.println();
             }
         }
@@ -54,11 +54,11 @@ public class GestionnaireDeTaches {
     // US-03 : marque une tâche existante comme terminée.
     public Tache terminerTache(int id) {
         Tache tache = trouverTacheExistante(id);
-        if (tache.getStatut().equals("Terminée")) {
+        if (tache.getStatut() == Statut.TERMINEE) {
             throw new IllegalStateException(
                     "La tâche " + id + " est déjà terminée. Aucune modification n'est nécessaire.");
         }
-        tache.setStatut("Terminée");
+        tache.setStatut(Statut.TERMINEE);
         return tache;
     }
 
@@ -68,7 +68,8 @@ public class GestionnaireDeTaches {
         Tache tache = trouverTacheExistante(id);
         String priorite = normaliserPriorite(saisie);
         if (priorite == null) {
-            throw new IllegalArgumentException("Priorité invalide. Choisissez Basse, Normale ou Élevée.");
+            throw new IllegalArgumentException("Priorité invalide. Choisissez " + Priorite.BASSE
+                    + ", " + Priorite.NORMALE + " ou " + Priorite.ELEVEE + ".");
         }
         if (tache.getPriorite().equals(priorite)) {
             return false;
@@ -86,9 +87,9 @@ public class GestionnaireDeTaches {
                 .replaceAll("\\p{M}", "")
                 .toLowerCase();
         switch (texte) {
-            case "basse":   return "Basse";
-            case "normale": return "Normale";
-            case "elevee":  return "Élevée";
+            case "basse":   return Priorite.BASSE;
+            case "normale": return Priorite.NORMALE;
+            case "elevee":  return Priorite.ELEVEE;
             default:        return null;
         }
     }
@@ -125,7 +126,7 @@ public class GestionnaireDeTaches {
                     "La tâche " + id + " n'a déjà pas d'échéance.");
         }
 
-        tache.removeEcheance();
+        tache.retirerEcheance();
 
         return tache;
         
