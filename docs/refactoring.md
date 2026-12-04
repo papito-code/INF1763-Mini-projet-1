@@ -40,7 +40,7 @@ Créer une Issue par refactoring retenu et reprendre son identifiant dans la bra
 
 ## Extraits avant/après
 
-Pour au moins quatre refactorings réalisés, ajouter un court extrait avant et après, le lien vers la PR et une phrase sur ce que le changement facilite.
+Pour au moins quatre refactorings réalisés, ajouter un court extrait avant et après, le lien vers la PR et une phrase sur ce que le changement facilite.                                                                                                                                                                                       
 
 ### R1 — Centraliser les libellés de priorité
 
@@ -82,3 +82,19 @@ La console, la normalisation et la lecture du CSV utilisent les mêmes libellés
 Les 12 scénarios rejoués avec `bash verification/rejouer.sh` donnent des sorties identiques aux références.
 
 Lien vers la PR à ajouter après son ouverture.
+
+### R-03 : Noms mystérieux ou incohérents
+
+Avant :
+```java
+int id = askId(taches, scanner);
+```
+
+Après :
+```java
+int id = lireIdentifiantDeTacheExistante(taches, scanner);
+```
+
+PR : (https://github.com/papito-code/INF1763-Mini-projet-1/pull/62)
+
+Ce que ça facilite : (Le nom dit maintenant que la méthode lit un identifiant et que cette tâche existe, donc on n'a plus à ouvrir la méthode pour le comprendre. ) 

@@ -49,7 +49,7 @@ public class Tache {
     }
 
     //afficher une tache et ses propriétés
-    public void printTache(){
+    public void afficherTache(){
         System.out.println("Tâche " +id+ " : "
             + "\nTitre : " + titre
             +  "\nPriorite : " + priorite
@@ -58,7 +58,7 @@ public class Tache {
             );
     }
 
-    public void removeEcheance(){
+    public void retirerEcheance(){
         this.echeance = null;
     }
 

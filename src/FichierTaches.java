@@ -22,15 +22,15 @@ public class FichierTaches {
     }
 
     public void sauvegarder(ArrayList<Tache> taches) {
-        ArrayList<String> saves = new ArrayList<>();
+        ArrayList<String> lignesCsv = new ArrayList<>();
 
         for (Tache tache : taches) {
-            saves.add(tacheEnLigne(tache));
+            lignesCsv.add(tacheEnLigne(tache));
         }
 
         try {
-            Files.write(CHEMIN, saves, StandardCharsets.UTF_8);
-            System.out.println("Sauvegarde réussie : " + saves.size() + " tâche(s) enregistrée(s).");
+            Files.write(CHEMIN, lignesCsv, StandardCharsets.UTF_8);
+            System.out.println("Sauvegarde réussie : " + lignesCsv.size() + " tâche(s) enregistrée(s).");
         } catch (IOException e) {
             System.out.println("Échec de la sauvegarde : Impossible d'écrire dans taches.csv ("
                     + e.getMessage() + "). Vos données n'ont pas été sauvegardées.");
