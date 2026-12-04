@@ -80,7 +80,6 @@ public class Main {
                 ajouterTache(scanner, gestionnaire);
 
             } else if (choix == AFFICHER_TACHES) {
-                System.out.println();
                 afficherTaches(taches);
 
             } else if (choix == TERMINER_TACHE) {
@@ -350,6 +349,7 @@ public class Main {
     }
 
     private static void afficherTaches(ArrayList<Tache> taches) {
+        System.out.println();
         if (taches.isEmpty()) {
             System.out.println("Aucune tâche crée pour l'instant");
             return;
