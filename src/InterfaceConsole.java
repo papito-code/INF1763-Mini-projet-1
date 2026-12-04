@@ -86,12 +86,11 @@ public class InterfaceConsole {
     }
 
     private void ajouterTache() {
-        System.out.println(); //saut a ligne
+        System.out.println();
 
 
-        boolean annulation = false; //verifie si l'utilisateur a annulé la création de tâche
+        boolean annulation = false;
 
-        // 1. Le titre : obligatoire
         String titre = "";
         while (titre.isEmpty()) {
             System.out.print("Titre : ");
@@ -107,7 +106,6 @@ public class InterfaceConsole {
             }
         }
 
-        // 2. La priorité : Normale si l'utilisateur appuie sur Entrée
         if (!annulation){
             String priorite = null;
             while (priorite == null) {
@@ -133,7 +131,6 @@ public class InterfaceConsole {
                 }
             }
 
-            // 3. L'échéance : facultative, au format AAAA-MM-JJ
             if (!annulation){
                 LocalDate echeance = null;
                 boolean echeanceValide = false;
@@ -162,7 +159,6 @@ public class InterfaceConsole {
                 }
 
 
-                // 4. Création de la tâche et confirmation
                 if (!annulation){
 
                     System.out.println();
@@ -246,7 +242,6 @@ public class InterfaceConsole {
             return;
         }
 
-        // La date est redemandée tant qu'elle est invalide. Entrée seule annule.
         LocalDate echeance = null;
         while (echeance == null) {
             System.out.print("Échéance (AAAA-MM-JJ) [Entrée = annuler] : ");
@@ -398,7 +393,6 @@ public class InterfaceConsole {
                 continue;
             }
 
-            // verifier la si la tache existe
             try {
                 if (taches.get(id-1).getId() != id){
                 continue;
