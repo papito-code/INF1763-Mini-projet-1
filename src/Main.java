@@ -1,6 +1,5 @@
 import java.io.IOException;
 import java.nio.charset.Charset;
-import java.sql.Array;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
@@ -49,10 +48,10 @@ public class Main {
             System.out.print(
                     "\n1. Ajouter une tâche \n2. Afficher les tâches \n3. Terminer une tâche \n4. Modifier la priorité \n5. Attribuer une échéance \n6. Modifier une échéance \n7. Retirer une échéance \n8. Sauvergarder \n9. Quitter \n\nChoix : "
                 );
-            String texte = scanner.nextLine();
+            String saisiechoixMenu = scanner.nextLine();
             int choix;
             try {
-                choix = Integer.parseInt(texte);
+                choix = Integer.parseInt(saisiechoixMenu);
 
             } catch (NumberFormatException e) {
                 System.out.println("Veuillez choisir un numéro de la liste merci.");
