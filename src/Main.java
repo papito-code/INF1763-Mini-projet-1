@@ -51,9 +51,6 @@ public class Main {
         }
 
         while (true) {
-            
-            ArrayList<Tache> taches = gestionnaire.getTaches();
-
             System.out.print(
                     "\n" + AJOUTER_TACHE + ". Ajouter une tâche "
                     + "\n" + AFFICHER_TACHES + ". Afficher les tâches "
@@ -80,7 +77,7 @@ public class Main {
                 ajouterTache(scanner, gestionnaire);
 
             } else if (choix == AFFICHER_TACHES) {
-                afficherTaches(taches);
+                afficherTaches(gestionnaire.getTaches());
 
             } else if (choix == TERMINER_TACHE) {
                 terminerTache(scanner, gestionnaire);
