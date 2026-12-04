@@ -9,6 +9,16 @@ import java.util.Scanner;
 
 public class Main {
 
+    private static final int AJOUTER_TACHE = 1;
+    private static final int AFFICHER_TACHES = 2;
+    private static final int TERMINER_TACHE = 3;
+    private static final int MODIFIER_PRIORITE = 4;
+    private static final int ATTRIBUER_ECHEANCE = 5;
+    private static final int MODIFIER_ECHEANCE = 6;
+    private static final int RETIRER_ECHEANCE = 7;
+    private static final int SAUVEGARDER = 8;
+    private static final int QUITTER = 9;
+
     public static void main(String[] args) {
         // On lit le clavier avec l'encodage de la console (sous Windows, ce n'est pas
         // UTF-8).
@@ -46,8 +56,16 @@ public class Main {
             ArrayList<Tache> taches = gestionnaire.getTaches();
 
             System.out.print(
-                    "\n1. Ajouter une tâche \n2. Afficher les tâches \n3. Terminer une tâche \n4. Modifier la priorité \n5. Attribuer une échéance \n6. Modifier une échéance \n7. Retirer une échéance \n8. Sauvergarder \n9. Quitter \n\nChoix : "
-                );
+                    "\n" + AJOUTER_TACHE + ". Ajouter une tâche "
+                    + "\n" + AFFICHER_TACHES + ". Afficher les tâches "
+                    + "\n" + TERMINER_TACHE + ". Terminer une tâche "
+                    + "\n" + MODIFIER_PRIORITE + ". Modifier la priorité "
+                    + "\n" + ATTRIBUER_ECHEANCE + ". Attribuer une échéance "
+                    + "\n" + MODIFIER_ECHEANCE + ". Modifier une échéance "
+                    + "\n" + RETIRER_ECHEANCE + ". Retirer une échéance "
+                    + "\n" + SAUVEGARDER + ". Sauvergarder "
+                    + "\n" + QUITTER + ". Quitter "
+                    + "\n\nChoix : ");
             String saisiechoixMenu = scanner.nextLine();
             int choix;
             try {
@@ -59,8 +77,7 @@ public class Main {
                 continue;
             }
 
-            //ajoute une tache
-            if (choix == 1) {
+            if (choix == AJOUTER_TACHE) {
 
                 System.out.println(); //saut a ligne
 
@@ -161,13 +178,11 @@ public class Main {
                 }
                    
                           
-            //choix 2 : Afficher les taches
-            } else if (choix == 2) {
+            } else if (choix == AFFICHER_TACHES) {
                 System.out.println();
                 gestionnaire.afficherTaches();
 
-            //choix == 3 terminer une tache
-            } else if (choix == 3) {
+            } else if (choix == TERMINER_TACHE) {
 
                 // verifie si il y a des taches qui existe avant quoi que ce soit
                 if (taches.size() < 1) {
@@ -185,8 +200,7 @@ public class Main {
                     System.out.println(e.getMessage());
                 }
             
-            // choix == 4 modifier une priorite
-            } else if (choix == 4) {
+            } else if (choix == MODIFIER_PRIORITE) {
 
                 // verifie si il y a des taches qui existe avant quoi que ce soit
                 if (taches.size() < 1) {
@@ -212,8 +226,7 @@ public class Main {
                     System.out.println(e.getMessage());
                 }
             
-            //choix 5 : attribuer une échéance (US-05)
-            } else if (choix == 5) {
+            } else if (choix == ATTRIBUER_ECHEANCE) {
 
                 // verifie si il y a des taches qui existe avant quoi que ce soit
                 if (taches.size() < 1) {
@@ -230,7 +243,7 @@ public class Main {
                 Tache tache = gestionnaire.trouverParId(id);
                 if (tache.getEcheance() != null) {
                     System.out.println("La tâche " + id + " a déjà une échéance (" + tache.getEcheance()
-                            + "). Utilisez l'option 6 pour la modifier.");
+                            + "). Utilisez l'option " + MODIFIER_ECHEANCE + " pour la modifier.");
                     continue;
                 }
 
@@ -262,8 +275,7 @@ public class Main {
                     System.out.println(e.getMessage());
                 }
 
-            //choix 6 : modifier une échéance
-            } else if (choix == 6) {
+            } else if (choix == MODIFIER_ECHEANCE) {
                 // verifie si il y a des taches qui existe avant quoi que ce soit
                 if (taches.size() < 1) {
                     System.out.println("\nAucune tâche crée pour l'instant");
@@ -308,8 +320,7 @@ public class Main {
 
                 
             
-            //choix 7 : retirer une échéance
-            } else if (choix == 7) {
+            } else if (choix == RETIRER_ECHEANCE) {
 
                 // verifie si il y a des taches qui existe avant quoi que ce soit
                 if (taches.size() < 1) {
@@ -329,12 +340,11 @@ public class Main {
                     System.out.println(e.getMessage());
                 }
 
-            //choix 8 : sauvegarder
-            }else if (choix == 8) {
+            } else if (choix == SAUVEGARDER) {
                   System.out.println();
                   fichier.sauvegarder( gestionnaire.getTaches() );
 
-            } else if (choix == 9) {
+            } else if (choix == QUITTER) {
                 System.out.println();
                 System.out.println("Au revoir !");
                 break;
