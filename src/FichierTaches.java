@@ -21,20 +21,15 @@ public class FichierTaches {
                 + (tache.getEcheance() == null ? "" : tache.getEcheance()) + ";" + tache.getStatut();
     }
 
-    public void sauvegarder(ArrayList<Tache> taches) {
+    public int sauvegarder(ArrayList<Tache> taches) throws IOException {
         ArrayList<String> lignesCsv = new ArrayList<>();
 
         for (Tache tache : taches) {
             lignesCsv.add(tacheEnLigne(tache));
         }
 
-        try {
-            Files.write(CHEMIN, lignesCsv, StandardCharsets.UTF_8);
-            System.out.println("Sauvegarde réussie : " + lignesCsv.size() + " tâche(s) enregistrée(s).");
-        } catch (IOException e) {
-            System.out.println("Échec de la sauvegarde : Impossible d'écrire dans taches.csv ("
-                    + e.getMessage() + "). Vos données n'ont pas été sauvegardées.");
-        }
+        Files.write(CHEMIN, lignesCsv, StandardCharsets.UTF_8);
+        return lignesCsv.size();
     }
 
     // Lève IllegalArgumentException avec le numéro de ligne si une ligne est mal formée.

@@ -81,7 +81,23 @@ La console, la normalisation et la lecture du CSV utilisent les mêmes libellés
 
 Les 12 scénarios rejoués avec `bash verification/rejouer.sh` donnent des sorties identiques aux références.
 
-Lien vers la PR à ajouter après son ouverture.
+[PR #67](https://github.com/papito-code/INF1763-Mini-projet-1/pull/67)
+
+### R2 — Centraliser les statuts
+
+**Avant** — Le constructeur de `Tache` attribuait le statut initial sous forme de chaîne.
+
+```java
+this.statut = "À faire";
+```
+
+**Après** — Le constructeur utilise le type `Statut`.
+
+```java
+this.statut = Statut.A_FAIRE;
+```
+
+L’énumération définit les statuts utilisables dans le code et conserve leurs libellés pour la console et le CSV. [PR #65](https://github.com/papito-code/INF1763-Mini-projet-1/pull/65)
 
 ### R-03 : Noms mystérieux ou incohérents
 
@@ -98,6 +114,40 @@ int id = lireIdentifiantDeTacheExistante(taches, scanner);
 PR : (https://github.com/papito-code/INF1763-Mini-projet-1/pull/62)
 
 Ce que ça facilite : (Le nom dit maintenant que la méthode lit un identifiant et que cette tâche existe, donc on n'a plus à ouvrir la méthode pour le comprendre. )
+
+### R5 — Déplacer l’affichage vers la console
+
+**Avant** — `FichierTaches.sauvegarder` écrivait le CSV et affichait le résultat.
+
+```java
+Files.write(CHEMIN, lignesCsv, StandardCharsets.UTF_8);
+System.out.println("Sauvegarde réussie : " + lignesCsv.size() + " tâche(s) enregistrée(s).");
+```
+
+**Après** — La persistance renvoie le nombre de tâches écrites et transmet les erreurs d’écriture à `Main`.
+
+```java
+// FichierTaches.sauvegarder, qui déclare throws IOException
+Files.write(CHEMIN, lignesCsv, StandardCharsets.UTF_8);
+return lignesCsv.size();
+```
+
+```java
+// Main.java, option de sauvegarde
+try {
+    int nombreTaches = fichier.sauvegarder(taches);
+    System.out.println("Sauvegarde réussie : " + nombreTaches + " tâche(s) enregistrée(s).");
+} catch (IOException e) {
+    System.out.println("Échec de la sauvegarde : Impossible d'écrire dans taches.csv ("
+            + e.getMessage() + "). Vos données n'ont pas été sauvegardées.");
+}
+```
+
+Le code de sauvegarde peut être appelé indépendamment du menu. `Main` gère les messages de sauvegarde et l’affichage de la liste des tâches.
+
+Les 12 scénarios rejoués donnent les mêmes sorties que les références. Une comparaison avant/après en cas d’échec d’écriture a également donné des sorties identiques.
+
+Lien vers la PR à ajouter après son ouverture.
 
 ### R9 — Extraire le contrôle de liste vide
 
@@ -145,3 +195,4 @@ if (!gestionnaire.modifierPriorite(id, priorite)) {
 PR : (https://github.com/papito-code/INF1763-Mini-projet-1/pull/64)
 
 Ce que ça facilite : (La condition dit directement quand le message s'affiche, donc on n'a plus à lire un `if` vide avant de trouver le `else`.)
+
