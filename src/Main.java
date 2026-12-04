@@ -77,106 +77,8 @@ public class Main {
             }
 
             if (choix == AJOUTER_TACHE) {
+                ajouterTache(scanner, gestionnaire);
 
-                System.out.println(); //saut a ligne
-
-
-                boolean annulation = false; //verifie si l'utilisateur a annulé la création de tâche
-
-                // 1. Le titre : obligatoire
-                String titre = "";
-                while (titre.isEmpty()) {
-                    System.out.print("Titre : ");
-                    titre = scanner.nextLine().trim();
-                    if (titre.equalsIgnoreCase("annuler")) {
-                        System.out.println("Ajout annulé.");
-                        annulation = true;
-                        break;
-
-                    }
-                    if (titre.isEmpty()) {
-                        System.out.println("Erreur : le titre est obligatoire.");
-                    }
-                }
-
-                // 2. La priorité : Normale si l'utilisateur appuie sur Entrée
-                if (!annulation){
-                    String priorite = null;
-                    while (priorite == null) {
-                        // On accepte le numéro ou le nom : le numéro évite les problèmes
-                        // d'accents dans la console Windows.
-                        System.out.print("Priorité (1 = " + Priorite.BASSE + ", 2 = " + Priorite.NORMALE
-                                + ", 3 = " + Priorite.ELEVEE + ") [Entrée = " + Priorite.NORMALE + "] : ");
-                        String saisie = scanner.nextLine().trim();
-                        if (saisie.equalsIgnoreCase("annuler")) {
-                            System.out.println("Ajout annulé.");
-                            annulation = true;
-                            break;
-                        }
-                        if (saisie.isEmpty() || saisie.equals("2") || saisie.equalsIgnoreCase(Priorite.NORMALE)) {
-                            priorite = Priorite.NORMALE;
-                        } else if (saisie.equals("1") || saisie.equalsIgnoreCase(Priorite.BASSE)) {
-                            priorite = Priorite.BASSE;
-                        } else if (saisie.equals("3") || saisie.equalsIgnoreCase(Priorite.ELEVEE) || saisie.equalsIgnoreCase("elevee")) {
-                            priorite = Priorite.ELEVEE;
-                        } else {
-                            System.out.println("Erreur : choisissez 1 (" + Priorite.BASSE + "), 2 ("
-                                    + Priorite.NORMALE + ") ou 3 (" + Priorite.ELEVEE + ").");
-                        }
-                    }
-
-                    // 3. L'échéance : facultative, au format AAAA-MM-JJ
-                    if (!annulation){
-                        LocalDate echeance = null;
-                        boolean echeanceValide = false;
-                        while (!echeanceValide) {
-                            System.out.print("Échéance (AAAA-MM-JJ) [Entrée = aucune] : ");
-                            String saisie = scanner.nextLine().trim();
-                            if (saisie.equalsIgnoreCase("annuler")) {
-                                System.out.println("Ajout annulé.");
-                                annulation = true;
-                                break; 
-                            }
-                            if (saisie.isEmpty()) {
-                                echeanceValide = true;
-                            } else {
-                                echeance = analyserDate(saisie);
-                                if (echeance != null) {
-                                    echeanceValide = true;
-                                    // Une date passée est acceptée (la tâche est en retard), mais on prévient
-                                    // l'utilisateur.
-                                    if (echeance.isBefore(LocalDate.now())) {
-                                        System.out.println(
-                                                "Attention : cette date d'échéance est déjà passée. La tâche sera quand même créée.");
-                                    }
-                                }
-                            }
-                        }
-
-                    
-                        // 4. Création de la tâche et confirmation
-                        if (!annulation){
-
-                            System.out.println();
-
-                            Tache tache = gestionnaire.ajouterTache(titre, priorite, echeance);
-
-                            System.out.println("Tâche ajoutée avec succès.");
-                            System.out.println("Identifiant : " + tache.getId());
-                            System.out.println("Titre : " + tache.getTitre());
-                            System.out.println("Priorité : " + tache.getPriorite());
-                            if (tache.getEcheance() == null) {
-                                System.out.println("Échéance : Aucune");
-                            } else {
-                                System.out.println("Échéance : " + tache.getEcheance());
-                            }
-                            System.out.println("Statut : " + tache.getStatut());
-                            System.out.println();
-                        }
-                    }
-                }
-                   
-                          
             } else if (choix == AFFICHER_TACHES) {
                 System.out.println();
                 afficherTaches(taches);
@@ -345,6 +247,106 @@ public class Main {
         }
 
         scanner.close();
+    }
+
+    private static void ajouterTache(Scanner scanner, GestionnaireDeTaches gestionnaire) {
+        System.out.println(); //saut a ligne
+
+
+        boolean annulation = false; //verifie si l'utilisateur a annulé la création de tâche
+
+        // 1. Le titre : obligatoire
+        String titre = "";
+        while (titre.isEmpty()) {
+            System.out.print("Titre : ");
+            titre = scanner.nextLine().trim();
+            if (titre.equalsIgnoreCase("annuler")) {
+                System.out.println("Ajout annulé.");
+                annulation = true;
+                break;
+
+            }
+            if (titre.isEmpty()) {
+                System.out.println("Erreur : le titre est obligatoire.");
+            }
+        }
+
+        // 2. La priorité : Normale si l'utilisateur appuie sur Entrée
+        if (!annulation){
+            String priorite = null;
+            while (priorite == null) {
+                // On accepte le numéro ou le nom : le numéro évite les problèmes
+                // d'accents dans la console Windows.
+                System.out.print("Priorité (1 = " + Priorite.BASSE + ", 2 = " + Priorite.NORMALE
+                        + ", 3 = " + Priorite.ELEVEE + ") [Entrée = " + Priorite.NORMALE + "] : ");
+                String saisie = scanner.nextLine().trim();
+                if (saisie.equalsIgnoreCase("annuler")) {
+                    System.out.println("Ajout annulé.");
+                    annulation = true;
+                    break;
+                }
+                if (saisie.isEmpty() || saisie.equals("2") || saisie.equalsIgnoreCase(Priorite.NORMALE)) {
+                    priorite = Priorite.NORMALE;
+                } else if (saisie.equals("1") || saisie.equalsIgnoreCase(Priorite.BASSE)) {
+                    priorite = Priorite.BASSE;
+                } else if (saisie.equals("3") || saisie.equalsIgnoreCase(Priorite.ELEVEE) || saisie.equalsIgnoreCase("elevee")) {
+                    priorite = Priorite.ELEVEE;
+                } else {
+                    System.out.println("Erreur : choisissez 1 (" + Priorite.BASSE + "), 2 ("
+                            + Priorite.NORMALE + ") ou 3 (" + Priorite.ELEVEE + ").");
+                }
+            }
+
+            // 3. L'échéance : facultative, au format AAAA-MM-JJ
+            if (!annulation){
+                LocalDate echeance = null;
+                boolean echeanceValide = false;
+                while (!echeanceValide) {
+                    System.out.print("Échéance (AAAA-MM-JJ) [Entrée = aucune] : ");
+                    String saisie = scanner.nextLine().trim();
+                    if (saisie.equalsIgnoreCase("annuler")) {
+                        System.out.println("Ajout annulé.");
+                        annulation = true;
+                        break; 
+                    }
+                    if (saisie.isEmpty()) {
+                        echeanceValide = true;
+                    } else {
+                        echeance = analyserDate(saisie);
+                        if (echeance != null) {
+                            echeanceValide = true;
+                            // Une date passée est acceptée (la tâche est en retard), mais on prévient
+                            // l'utilisateur.
+                            if (echeance.isBefore(LocalDate.now())) {
+                                System.out.println(
+                                        "Attention : cette date d'échéance est déjà passée. La tâche sera quand même créée.");
+                            }
+                        }
+                    }
+                }
+
+
+                // 4. Création de la tâche et confirmation
+                if (!annulation){
+
+                    System.out.println();
+
+                    Tache tache = gestionnaire.ajouterTache(titre, priorite, echeance);
+
+                    System.out.println("Tâche ajoutée avec succès.");
+                    System.out.println("Identifiant : " + tache.getId());
+                    System.out.println("Titre : " + tache.getTitre());
+                    System.out.println("Priorité : " + tache.getPriorite());
+                    if (tache.getEcheance() == null) {
+                        System.out.println("Échéance : Aucune");
+                    } else {
+                        System.out.println("Échéance : " + tache.getEcheance());
+                    }
+                    System.out.println("Statut : " + tache.getStatut());
+                    System.out.println();
+                }
+            }
+        }
     }
 
     private static void afficherTaches(ArrayList<Tache> taches) {
