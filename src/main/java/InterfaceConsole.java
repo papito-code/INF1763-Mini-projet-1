@@ -375,7 +375,10 @@ public class InterfaceConsole {
             LOG.info("Export Excel réussi : {} tâche(s) exportée(s)", nombreTaches);
             System.out.println("Export réussi : " + nombreTaches + " tâche(s) exportée(s) dans " + nom + ".");
         } catch (IOException | InvalidPathException e) {
-            LOG.error("Échec de l'export Excel", e);
+            // Le message de l'exception contient le chemin saisi : on journalise le type et la pile seulement.
+            Exception sansChemin = new IOException(e.getClass().getName());
+            sansChemin.setStackTrace(e.getStackTrace());
+            LOG.error("Échec de l'export Excel", sansChemin);
             System.out.println("Échec de l'export vers " + nom
                     + ". Vérifiez que le dossier existe et que le fichier n'est pas ouvert dans Excel.");
         }
