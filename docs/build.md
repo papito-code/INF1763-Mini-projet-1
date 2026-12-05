@@ -46,7 +46,19 @@
 
 `logback-classic` amène avec elle `logback-core` et `slf4j-api` (dépendances transitives) : c'est pourquoi `slf4j-api` est disponible sans être déclarée. La configuration se trouve dans `src/main/resources/logback.xml`.
 
-À compléter : sortie commentée de `./mvnw dependency:tree` (portée, effet sur la taille du JAR), justification des versions, dépendance d'export (US-15).
+### Apache POI (export Excel, US-15)
+
+| Dépendance | Version | Rôle |
+| --- | --- | --- |
+| `org.apache.poi:poi-ooxml` | 6.0.0 | Écriture du classeur `taches.xlsx` (format OOXML) |
+
+**Choix de la version.** 6.0.0 est la dernière version stable publiée (22 octobre 2026) au début du mini-projet ; ce n'est ni une alpha, ni une bêta, ni une RC. Selon la gestion sémantique de version (MAJEURE.MINEURE.CORRECTIF), le passage de 5.x à 6.0.0 est un changement majeur : POI 6 exige désormais Java 17 ou plus, ce que respecte notre projet (Java 25). Nous n'utilisons que l'API de base (`XSSFWorkbook`, `Sheet`, `Row`, `Cell`), stable entre les deux versions.
+
+**Dépendances transitives.** `poi-ooxml` n'est déclarée qu'une fois dans le `pom.xml`, mais elle amène d'autres bibliothèques : le cœur `poi`, les classes générées `poi-ooxml-lite`, `xmlbeans` pour lire et écrire le XML, ainsi que des bibliothèques Apache Commons (compression, entrées-sorties). Elle amène aussi `log4j-api` : POI journalise avec l'API Log4j et non avec SLF4J, d'où le message Log4j traité dans T-16. La liste exacte figure dans la sortie de `./mvnw dependency:tree`.
+
+**Effet sur le JAR livré.** Ces bibliothèques sont de portée `compile` : elles sont incluses dans le JAR exécutable. POI et ses dépendances représentent la plus grande partie de sa taille, nettement plus que Logback et SLF4J.
+
+À compléter : sortie commentée de `./mvnw dependency:tree` (portée, effet sur la taille du JAR), justification des versions.
 
 ## Artefact exécutable
 
