@@ -137,6 +137,18 @@ Après chaque scénario exécuté, l'état des tâches a été contrôlé avec l
 | 12.1 | Sauvegarder une fois, quitter, `chmod 444 taches.csv`, relancer, ajouter une tâche, option 8 | Message d'échec, aucun « Sauvegarde réussie » | Message d'échec affiché, aucun message de réussite | Conforme |
 | 12.2 | `chmod 644 taches.csv`, relancer, ajouter une tâche, option 8 | « Sauvegarde réussie : N tâche(s) enregistrée(s). » | Message de réussite affiché | Conforme |
 
+## Journal
+
+Essai fait le 2026-12-04, au commit `f0c1071` de la branche `feature/T-15-journalisation`, dans un dossier temporaire hors du dépôt, avec le classpath `target/classes` et `target/dependency/*`. Le journal est écrit dans `logs/taskflow.log`, relatif au dossier de lancement.
+
+| # | Données | Résultat attendu | Résultat observé | Conclusion |
+|---|---|---|---|---|
+| J.1 | Démarrage sans `taches.csv` ; ajout de « Appeler Marie Tremblay » après un titre vide, une priorité `x` et une date `2099-02-30` ; choix de menu `abc` et `42` ; option 3 avec les identifiants `abc`, `0`, `99`, puis `1` ; option 3 avec `1` une seconde fois ; option 4, identifiant `1`, priorité `urgente` ; option 8 ; option 9 | INFO pour le démarrage, le fichier absent, l'ajout, la sauvegarde et l'arrêt ; WARN pour chaque saisie refusée, l'identifiant inconnu et la tâche déjà terminée ; aucun titre ni texte saisi dans le journal | `INFO  Main - Démarrage de TaskFlow`, `INFO  Main - Aucun fichier de données trouvé…`, `WARN  InterfaceConsole - Titre vide refusé…`, `WARN  InterfaceConsole - Date invalide refusée`, `INFO  GestionnaireDeTaches - Tâche 1 ajoutée`, `WARN  InterfaceConsole - Choix de menu non numérique refusé`, `WARN  InterfaceConsole - Identifiant inconnu : 99`, `WARN  GestionnaireDeTaches - Tâche 1 déjà terminée…`, `WARN  GestionnaireDeTaches - Priorité invalide refusée pour la tâche 1`, `INFO  InterfaceConsole - Sauvegarde réussie : 1 tâche(s) enregistrée(s)`, `INFO  Main - Arrêt de TaskFlow`. `grep` ne trouve ni « Marie », ni « Tremblay », ni aucune des saisies | Conforme |
+| J.2 | Relancer dans le même dossier | INFO avec le nombre de tâches chargées | `INFO  Main - 1 tâche(s) chargée(s) depuis taches.csv` | Conforme |
+| J.3 | `taches.csv` contenant `1;Test;urgente;;À faire` ; puis un `taches.csv` sans droit de lecture (`chmod 000`) | ERROR avec l'exception, et le numéro de ligne pour le fichier mal formé ; arrêt journalisé | `ERROR FichierTaches - Fichier de données taches.csv mal formé à la ligne 1` suivi de `java.lang.IllegalArgumentException: ligne 1, priorité invalide` ; `ERROR FichierTaches - Fichier de données taches.csv illisible` suivi de `java.nio.file.AccessDeniedException: taches.csv` ; puis `INFO  Main - Arrêt de TaskFlow après l'échec du chargement` | Conforme |
+| J.4 | `chmod 444 taches.csv`, relancer, ajouter une tâche, option 8 | Message d'échec en console ; ERROR avec l'exception dans le journal | Console : « Échec de la sauvegarde : Impossible d'écrire dans taches.csv (taches.csv)… » ; journal : `ERROR InterfaceConsole - Échec de la sauvegarde de taches.csv` suivi de `java.nio.file.AccessDeniedException: taches.csv` | Conforme |
+| J.5 | Sorties console des essais J.1 à J.4 ; `bash verification/rejouer.sh` | Aucune ligne du journal dans la console ; sorties identiques aux références | Aucune ligne de journal ni message de Logback dans la console ; « 12 scénarios rejoués, 0 avec une différence. » | Conforme |
+
 ## Anomalies connues
 - Un titre contenant `;` casse le format du fichier de données (limite connue, documentée dans le README).
 - Les modifications non sauvegardées sont perdues à la fermeture, sans avertissement.
