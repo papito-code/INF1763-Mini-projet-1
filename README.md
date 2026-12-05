@@ -39,6 +39,7 @@ Menu principal :
 7. Retirer une échéance
 8. Sauvegarder
 9. Quitter
+10. Exporter vers Excel
 
 Chaque tâche a : un identifiant (attribué automatiquement), un titre, une priorité (Basse, Normale ou Élevée), une échéance facultative (AAAA-MM-JJ) et un statut (À faire ou Terminée).
 
@@ -67,11 +68,19 @@ Chaque tâche a : un identifiant (attribué automatiquement), un titre, une prio
 - Si le fichier n'existe pas, l'application démarre avec une liste vide. Le fichier n'est créé qu'à la première sauvegarde.
 - Si le fichier est illisible ou mal formé, l'application affiche la cause (avec le numéro de ligne) et s'arrête sans modifier le fichier.
 
+<<<<<<< HEAD
 ## Journal
 L'application écrit son journal dans `logs/taskflow.log`, dans le dossier d'où elle est lancée. Rien du journal ne s'affiche dans la console. Il contient les identifiants des tâches, pas leur contenu.
 
 ## Limites connues
 - Un titre contenant `;` est sauvegardé tel quel ; au rechargement, tout le fichier est refusé (AN-01).
+=======
+## Export Excel
+- **Commande :** choix `10` du menu.
+- **Fichier produit :** `taches.xlsx`, créé dans le dossier d'où TaskFlow est lancé (comme `taches.csv`). Un fichier existant du même nom est remplacé.
+- **Contenu :** une ligne d'en-tête (Identifiant, Titre, Priorité, Échéance, Statut), puis une ligne par tâche. Une tâche sans échéance a une cellule « Échéance » vide.
+- **Bibliothèque :** Apache POI (`org.apache.poi:poi-ooxml`).
+>>>>>>> 1e33d85904903879581177ad18fcac288d8d926d
 
 ## Documentation
 - Construction Maven : `docs/build.md`

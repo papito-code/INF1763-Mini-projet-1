@@ -8,6 +8,7 @@ Chargement réussi : 2 tâche(s) chargée(s) depuis taches.csv.
 6. Modifier une échéance 
 7. Retirer une échéance 
 8. Sauvergarder 
+10. Exporter vers Excel 
 9. Quitter 
 
 Choix : 
@@ -32,6 +33,7 @@ Statut : À faire
 6. Modifier une échéance 
 7. Retirer une échéance 
 8. Sauvergarder 
+10. Exporter vers Excel 
 9. Quitter 
 
 Choix : 
@@ -52,6 +54,7 @@ Statut : À faire
 6. Modifier une échéance 
 7. Retirer une échéance 
 8. Sauvergarder 
+10. Exporter vers Excel 
 9. Quitter 
 
 Choix : 
@@ -82,6 +85,7 @@ Statut : À faire
 6. Modifier une échéance 
 7. Retirer une échéance 
 8. Sauvergarder 
+10. Exporter vers Excel 
 9. Quitter 
 
 Choix : 
@@ -95,6 +99,7 @@ Sauvegarde réussie : 3 tâche(s) enregistrée(s).
 6. Modifier une échéance 
 7. Retirer une échéance 
 8. Sauvergarder 
+10. Exporter vers Excel 
 9. Quitter 
 
 Choix : 

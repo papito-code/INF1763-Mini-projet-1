@@ -1,4 +1,5 @@
 import java.io.IOException;
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
@@ -20,10 +21,12 @@ public class InterfaceConsole {
     private static final int RETIRER_ECHEANCE = 7;
     private static final int SAUVEGARDER = 8;
     private static final int QUITTER = 9;
+    private static final int EXPORTER_EXCEL = 10;
 
     private final Scanner scanner;
     private final GestionnaireDeTaches gestionnaire;
     private final FichierTaches fichier;
+    private final ExportExcel exportExcel = new ExportExcel();
 
     public InterfaceConsole(Scanner scanner, GestionnaireDeTaches gestionnaire, FichierTaches fichier) {
         this.scanner = scanner;
@@ -42,6 +45,7 @@ public class InterfaceConsole {
                     + "\n" + MODIFIER_ECHEANCE + ". Modifier une échéance "
                     + "\n" + RETIRER_ECHEANCE + ". Retirer une échéance "
                     + "\n" + SAUVEGARDER + ". Sauvergarder "
+                    + "\n" + EXPORTER_EXCEL + ". Exporter vers Excel "
                     + "\n" + QUITTER + ". Quitter "
                     + "\n\nChoix : ");
             String saisiechoixMenu = scanner.nextLine();
@@ -79,6 +83,9 @@ public class InterfaceConsole {
 
             } else if (choix == SAUVEGARDER) {
                 sauvegarder();
+
+            } else if (choix == EXPORTER_EXCEL) {
+                exporterExcel();
 
             } else if (choix == QUITTER) {
                 System.out.println();
@@ -353,6 +360,22 @@ public class InterfaceConsole {
             LOG.error("Échec de la sauvegarde de taches.csv", e);
             System.out.println("Échec de la sauvegarde : Impossible d'écrire dans taches.csv ("
                     + e.getMessage() + "). Vos données n'ont pas été sauvegardées.");
+        }
+    }
+
+    // US-15 : exporte les tâches dans le classeur Excel taches.xlsx.
+    private void exporterExcel() {
+        ArrayList<Tache> taches = gestionnaire.getTaches();
+        Path chemin = Path.of(ExportExcel.NOM_PAR_DEFAUT);
+
+        System.out.println();
+        try {
+            int nombreTaches = exportExcel.exporter(taches, chemin);
+            LOG.info("Export Excel réussi : {} tâche(s) exportée(s)", nombreTaches);
+            System.out.println("Export réussi : " + nombreTaches + " tâche(s) exportée(s) dans "
+                    + ExportExcel.NOM_PAR_DEFAUT + ".");
+        } catch (IOException e) {
+            System.out.println("Échec de l'export vers " + ExportExcel.NOM_PAR_DEFAUT + ".");
         }
     }
 
