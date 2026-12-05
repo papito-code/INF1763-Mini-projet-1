@@ -12,14 +12,20 @@
 
 ## Construire
 
-    ./mvnw clean package
+Avec le JDK 25, lancer la commande depuis la racine du projet. Le Wrapper utilise Maven 3.9.16.
+
+```bash
+./mvnw clean package
+```
+
+Sous Windows, la commande équivalente est `mvnw.cmd clean package`.
 
 ## Rôle de chaque partie du pom.xml
 
 | Partie | Rôle |
 | --- | --- |
 | `modelVersion` | Version du format du POM (4.0.0) |
-| `groupId` | Organisation propriétaire du projet |
+| `groupId` | Identifiant du groupe Maven : `ca.inf1763.equipe00` |
 | `artifactId` | Nom du projet : `taskflow` |
 | `version` | `1.1.0-SNAPSHOT` : version 1.1.0 en développement |
 | `project.build.sourceEncoding` | Lecture des fichiers sources en UTF-8 |
@@ -35,7 +41,8 @@
 | `maven-resources-plugin` | 3.3.1 | `process-resources` | Copie les ressources |
 | `maven-compiler-plugin` | 3.13.0 | `compile` | Compile le code |
 | `maven-surefire-plugin` | 3.2.5 | `test` | Exécute les tests (aucun pour l'instant) |
-| `maven-jar-plugin` | 3.4.1 | `package` | Produit le JAR |
+| `maven-jar-plugin` | 3.4.1 | `package` | Assemble les classes et les ressources du projet |
+| `maven-shade-plugin` | 3.6.0 | `package` | Assemble le JAR exécutable avec les dépendances |
 | `maven-dependency-plugin` | 3.11.0 | à la demande | Affiche l'arbre des dépendances |
 
 ## Dépendances et versions
@@ -44,7 +51,7 @@
 | --- | --- | --- |
 | `ch.qos.logback:logback-classic` | 1.6.8 | Journalisation (déclarée directement) |
 
-`logback-classic` amène avec elle `logback-core` et `slf4j-api` (dépendances transitives) : c'est pourquoi `slf4j-api` est disponible sans être déclarée. La configuration se trouve dans `src/main/resources/logback.xml`.
+`logback-classic` amène avec elle `logback-core` et `slf4j-api` (dépendances transitives) : c'est pourquoi `slf4j-api` est disponible sans être déclarée. La configuration se trouve dans `src/main/resources/logback.xml`. La version 1.6.8 fixe le moteur de journalisation pour tous les builds et fournit une implémentation compatible avec l’API SLF4J 2.0.19 résolue par Maven.
 
 ### Apache POI (export Excel, US-15)
 
@@ -52,18 +59,41 @@
 | --- | --- | --- |
 | `org.apache.poi:poi-ooxml` | 6.0.0 | Écriture du classeur `taches.xlsx` (format OOXML) |
 
-**Choix de la version.** 6.0.0 est la dernière version stable publiée (22 octobre 2026) au début du mini-projet ; ce n'est ni une alpha, ni une bêta, ni une RC. Selon la gestion sémantique de version (MAJEURE.MINEURE.CORRECTIF), le passage de 5.x à 6.0.0 est un changement majeur : POI 6 exige désormais Java 17 ou plus, ce que respecte notre projet (Java 25). Nous n'utilisons que l'API de base (`XSSFWorkbook`, `Sheet`, `Row`, `Cell`), stable entre les deux versions.
+**Choix de la version.** Le POM fixe Apache POI à 6.0.0, version utilisée pour vérifier l’export avec le JDK 25. Les classes `XSSFWorkbook`, `Sheet`, `Row` et `Cell` servent à créer le classeur, les lignes et les cellules.
 
-**Dépendances transitives.** `poi-ooxml` n'est déclarée qu'une fois dans le `pom.xml`, mais elle amène d'autres bibliothèques : le cœur `poi`, les classes générées `poi-ooxml-lite`, `xmlbeans` pour lire et écrire le XML, ainsi que des bibliothèques Apache Commons (compression, entrées-sorties). Elle amène aussi `log4j-api` : POI journalise avec l'API Log4j et non avec SLF4J, d'où le message Log4j traité dans T-16. La liste exacte figure dans la sortie de `./mvnw dependency:tree`.
+### Arbre des dépendances
 
-**Effet sur le JAR livré.** Ces bibliothèques sont de portée `compile` : elles sont incluses dans le JAR exécutable. POI et ses dépendances représentent la plus grande partie de sa taille, nettement plus que Logback et SLF4J.
+Extrait de `./mvnw dependency:tree` pour le POM intégrant US-15 et T-17 :
 
-À compléter : sortie commentée de `./mvnw dependency:tree` (portée, effet sur la taille du JAR), justification des versions.
+```text
+ca.inf1763.equipe00:taskflow:jar:1.1.0-SNAPSHOT
++- ch.qos.logback:logback-classic:jar:1.6.8:compile
+|  +- ch.qos.logback:logback-core:jar:1.6.8:compile
+|  \- org.slf4j:slf4j-api:jar:2.0.19:compile
+\- org.apache.poi:poi-ooxml:jar:6.0.0:compile
+   +- org.apache.poi:poi:jar:6.0.0:compile
+   +- org.apache.poi:poi-ooxml-lite:jar:6.0.0:compile
+   +- org.apache.xmlbeans:xmlbeans:jar:5.4.1:compile
+   +- org.apache.commons:commons-compress:jar:1.28.0:compile
+   \- org.apache.logging.log4j:log4j-api:jar:2.26.1:compile
+```
+
+`logback-classic` et `poi-ooxml` sont les deux dépendances directes. Les entrées indentées sous chacune sont transitives. SLF4J fournit l’API de journalisation de TaskFlow, et Logback écrit dans le journal. POI utilise notamment XMLBeans pour le XML et Commons Compress pour les archives du format XLSX. La portée `compile` rend ces bibliothèques disponibles à la compilation et à l’exécution. Shade les inclut dans le JAR livré. POI et ses dépendances représentent la plus grande part de sa taille.
 
 ## Artefact exécutable
 
-À compléter après T-17.
+À la phase `package`, `maven-jar-plugin` assemble d’abord les classes et les ressources. L’objectif `shade` de `maven-shade-plugin` ajoute les dépendances, fusionne leurs déclarations de services et inscrit `Main` comme classe de démarrage dans le manifeste. Le JAR exécutable remplace l’artefact principal dans `target/`.
+
+Après la construction, pour la version de développement :
+
+```bash
+java -jar target/taskflow-1.1.0-SNAPSHOT.jar
+```
+
+Le nom du fichier devient `taskflow-1.1.0.jar` lorsque le POM passe à la version `1.1.0`. L’exécution du JAR requiert Java 25.
 
 ## Problème Log4j
 
-À compléter après US-15 (T-16).
+Lors d’un export Excel avec le JAR exécutable, la sortie d’erreur affiche `Log4j API could not find a logging provider.` Le classeur est tout de même généré. Apache POI utilise l’API Log4j, tandis que TaskFlow utilise SLF4J avec Logback. Le POM actuel apporte `log4j-api` via POI et aucun fournisseur Log4j ne prend en charge ses messages.
+
+La correction est suivie dans [T-16 (#77)](https://github.com/papito-code/INF1763-Mini-projet-1/issues/77). Elle doit acheminer les messages de POI vers SLF4J et Logback. Le scénario 9 de la section 8 de l’énoncé vérifie que l’export réussit sans afficher le message Log4j.
