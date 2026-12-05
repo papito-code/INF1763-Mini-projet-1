@@ -205,7 +205,7 @@ public class InterfaceConsole {
             return;
         }
 
-        int id = lireIdentifiantDeTacheExistante(taches);
+        int id = lireIdentifiantDeTacheExistante();
 
         try {
             Tache tache = gestionnaire.terminerTache(id);
@@ -223,7 +223,7 @@ public class InterfaceConsole {
             return;
         }
 
-        int id = lireIdentifiantDeTacheExistante(taches);
+        int id = lireIdentifiantDeTacheExistante();
 
         System.out.print("Nouvelle priorité (" + Priorite.BASSE + ", " + Priorite.NORMALE
                 + " ou " + Priorite.ELEVEE + ") : ");
@@ -249,7 +249,7 @@ public class InterfaceConsole {
 
         System.out.println();
 
-        int id = lireIdentifiantDeTacheExistante(taches);
+        int id = lireIdentifiantDeTacheExistante();
 
         // On refuse avant de demander la date si la tâche a déjà une échéance.
         Tache tache = gestionnaire.trouverParId(id);
@@ -296,7 +296,7 @@ public class InterfaceConsole {
 
         System.out.println();
 
-        int id = lireIdentifiantDeTacheExistante(taches);
+        int id = lireIdentifiantDeTacheExistante();
 
         LocalDate echeance = null;
         boolean echeanceValide = false;
@@ -337,7 +337,7 @@ public class InterfaceConsole {
             return;
         }
 
-        int id = lireIdentifiantDeTacheExistante(taches);
+        int id = lireIdentifiantDeTacheExistante();
         System.out.println();
 
         try {
@@ -410,17 +410,10 @@ public class InterfaceConsole {
         return false;
     }
 
-    private int lireIdentifiantDeTacheExistante(ArrayList<Tache> taches) {
-
-
-
-
-
-        boolean idValide = false;
-        int id = 0;
-
-        while (!idValide){
+    private int lireIdentifiantDeTacheExistante() {
+        while (true) {
             System.out.print("Identifiant de la tâche : ");
+            int id;
             try {
                 id = Integer.parseInt(scanner.nextLine().trim());
             } catch (NumberFormatException e) {
@@ -433,26 +426,14 @@ public class InterfaceConsole {
                 System.out.println("Identifiant invalide : entrez un nombre entier positif.");
                 continue;
             }
-
-            try {
-                if (taches.get(id-1).getId() != id){
-                LOG.warn("Identifiant inconnu : {}", id);
-                continue;
-                }
-            } catch (IndexOutOfBoundsException e) {
+            if (gestionnaire.trouverParId(id) == null) {
                 LOG.warn("Identifiant inconnu : {}", id);
                 System.out.println("\nAcune tâche avec l'identifiant " + id + " Réesayez :");
                 System.out.println();
                 continue;
             }
-            idValide = true;
-            
+            return id;
         }
-
-        
-
-        return id;
-
     }
 
     // Renvoie la date saisie au format AAAA-MM-JJ, ou null après avoir signalé qu'elle est invalide.
