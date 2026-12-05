@@ -49,11 +49,12 @@ Chaque tâche a : un identifiant (attribué automatiquement), un titre, une prio
 8. Ajouter une tâche : elle reçoit l'identifiant 3.
 
 ## Fichier de données
-- **Emplacement :** `taches.csv`, dans le dossier d'où l'application est lancée (la racine du projet). Il est ignoré par Git (`.gitignore`).
+- **Emplacement :** `taches.csv`, dans le dossier depuis lequel l'application est lancée, aussi bien avec `java -cp` qu'avec `java -jar`. Le fichier est lu au démarrage et écrit à la sauvegarde dans ce dossier : lancer l'application depuis un autre dossier utilise donc un autre fichier. Il est ignoré par Git (`.gitignore`).
 - **Écrasement :** chaque sauvegarde remplace le contenu précédent du fichier.
 - **Format :** texte UTF-8, une tâche par ligne, 5 colonnes séparées par `;`, sans en-tête : `identifiant;titre;priorité;échéance;statut`
 - **Tâche sans échéance :** la colonne de l'échéance est vide.
 - **Exemple :** `1;Vérifier la sauvegarde;Élevée;2026-12-01;Terminée`
+- **Compatibilité :** les fichiers créés par la version 1.0.0 se rechargent sans conversion (scénario 13 de `docs/verification.md`).
 
 ## Sauvegarde et rechargement
 - La sauvegarde est explicite : choix `8`. Rien n'est écrit tant que vous ne la lancez pas.
