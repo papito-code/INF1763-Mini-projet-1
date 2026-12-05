@@ -5,6 +5,8 @@ INF1763 — Techniques et outils professionnels de développement logiciel Proje
 
 Application Java en console pour gérer une liste de tâches (INF1763, mini-projets 1 et 2).
 
+Version actuelle : 1.1.0 — [release v1.1.0 avec le JAR exécutable](https://github.com/papito-code/INF1763-Mini-projet-1/releases/tag/v1.1.0)
+
 ## Équipe
 - Abdramane Moussa Doumbia
 - Florian Yann Ollo Hien
@@ -20,7 +22,7 @@ Application Java en console pour gérer une liste de tâches (INF1763, mini-proj
 Depuis la racine du projet :
 
     ./mvnw clean package
-    java -jar target/taskflow-1.1.0-SNAPSHOT.jar
+    java -jar target/taskflow-1.1.0.jar
 
 Sous Windows, remplacez `./mvnw` par `mvnw.cmd`.
 
@@ -79,6 +81,10 @@ Les titres peuvent contenir des points-virgules (AN-01). Au rechargement, la pre
 
 ## Journal
 L'application écrit son journal dans `logs/taskflow.log`, dans le dossier d'où elle est lancée. Rien du journal ne s'affiche dans la console. Il contient les identifiants des tâches, pas leur contenu.
+
+## Limites connues
+- Les modifications non sauvegardées sont perdues à la fermeture, sans avertissement.
+- L'export remplace sans avertissement un fichier existant du même nom.
 
 ## Documentation
 - Construction Maven : `docs/build.md`
