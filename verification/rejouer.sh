@@ -57,7 +57,13 @@ else
             printf '%s\n' "$1"
         fi
     }
-    CLASSES="$(chemin_java "$RACINE/target/classes")$SEPARATEUR$(chemin_java "$RACINE/target/dependency/*")"
+    if command -v cygpath > /dev/null 2>&1; then
+        JOKER='\*'
+    else
+        JOKER='/*'
+    fi
+    # cygpath -w remplace « * » par un caractère privé (U+F02A) : le joker est ajouté après la conversion.
+    CLASSES="$(chemin_java "$RACINE/target/classes")$SEPARATEUR$(chemin_java "$RACINE/target/dependency")$JOKER"
 fi
 
 executer() {
