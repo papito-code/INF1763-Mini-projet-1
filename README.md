@@ -3,7 +3,7 @@ INF1763 — Techniques et outils professionnels de développement logiciel Proje
 
 # TaskFlow
 
-Application Java en console pour gérer une liste de tâches (INF1763, mini-projet 1).
+Application Java en console pour gérer une liste de tâches (INF1763, mini-projets 1 et 2).
 
 ## Équipe
 - Abdramane Moussa Doumbia
@@ -14,12 +14,16 @@ Application Java en console pour gérer une liste de tâches (INF1763, mini-proj
 
 ## Prérequis
 - JDK : openjdk version "25" `java -version`
+- Maven n'a pas besoin d'être installé : le Maven Wrapper (`mvnw`) est fourni avec le projet.
 
 ## Compiler et exécuter
 Depuis la racine du projet :
 
-    javac -d out src/*.java
-    java -cp out Main
+    ./mvnw clean package
+    ./mvnw -q compile dependency:build-classpath -Dmdep.outputFile=target/classpath.txt
+    java -cp "target/classes:$(cat target/classpath.txt)" Main
+
+Ces commandes sont pour macOS et Linux. La première suffit pour construire le projet.
 
 Lancez toujours l'application depuis la racine du projet : le fichier de données `taches.csv` est créé et lu dans le dossier courant.
 
@@ -66,11 +70,20 @@ Chaque tâche a : un identifiant (attribué automatiquement), un titre, une prio
 
 ## Export Excel
 - **Commande :** choix `10` du menu.
-- **Fichier produit :** `taches.xlsx`, créé dans le dossier d'où TaskFlow est lancé (comme `taches.csv`). Un fichier existant du même nom est remplacé.
+- **Fichier produit :** le nom est demandé (`taches.xlsx` avec Entrée ; `.xlsx` est ajouté s'il manque), relatif au dossier d'où TaskFlow est lancé. Un fichier existant du même nom est remplacé.
+- **Liste vide :** le classeur contient seulement la ligne d'en-tête.
+- **Échec :** un message s'affiche et l'erreur est journalisée.
 - **Contenu :** une ligne d'en-tête (Identifiant, Titre, Priorité, Échéance, Statut), puis une ligne par tâche. Une tâche sans échéance a une cellule « Échéance » vide.
 - **Bibliothèque :** Apache POI (`org.apache.poi:poi-ooxml`).
 
+## Journal
+L'application écrit son journal dans `logs/taskflow.log`, dans le dossier d'où elle est lancée. Rien du journal ne s'affiche dans la console. Il contient les identifiants des tâches, pas leur contenu.
+
+## Limites connues
+- Un titre contenant `;` est sauvegardé tel quel ; au rechargement, tout le fichier est refusé (AN-01).
+
 ## Documentation
+- Construction Maven : `docs/build.md`
 - Organisation de l'équipe : `docs/organisation.md`
 - Scénarios de vérification : `docs/verification.md`
 
