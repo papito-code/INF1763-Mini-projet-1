@@ -45,7 +45,7 @@ if [ "$MODE" = "references" ]; then
     fi
     CLASSES="$TRAVAIL/classes"
 else
-    if ! (cd "$RACINE" && mvn -q -B compile); then
+    if ! (cd "$RACINE" && ./mvnw -q -B compile); then
         echo "Échec de la compilation Maven."
         exit 1
     fi
