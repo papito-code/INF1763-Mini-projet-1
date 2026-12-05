@@ -33,14 +33,23 @@ if [ "${1:-}" = "--references" ]; then
     SOURCES="$TRAVAIL/version/src"
 fi
 
-mkdir -p "$TRAVAIL/classes"
-find "$SOURCES" -name '*.java' -print0 |
-    while IFS= read -r -d '' fichier; do
-        printf '"%s"\n' "$fichier"
-    done > "$TRAVAIL/sources.txt"
-if ! javac -encoding UTF-8 -d "$TRAVAIL/classes" @"$TRAVAIL/sources.txt"; then
-    echo "Échec de la compilation."
-    exit 1
+if [ "$MODE" = "references" ]; then
+    mkdir -p "$TRAVAIL/classes"
+    find "$SOURCES" -name '*.java' -print0 |
+        while IFS= read -r -d '' fichier; do
+            printf '"%s"\n' "$fichier"
+        done > "$TRAVAIL/sources.txt"
+    if ! javac -encoding UTF-8 -d "$TRAVAIL/classes" @"$TRAVAIL/sources.txt"; then
+        echo "Échec de la compilation."
+        exit 1
+    fi
+    CLASSES="$TRAVAIL/classes"
+else
+    CLASSES="$RACINE/target/classes"
+    if [ ! -d "$CLASSES" ]; then
+        echo "Lancez d'abord : mvn clean package"
+        exit 1
+    fi
 fi
 
 executer() {
@@ -52,7 +61,7 @@ executer() {
     if [ -f "$VERIF/donnees/$nom.csv" ]; then
         cp "$VERIF/donnees/$nom.csv" "$dossier/taches.csv"
     fi
-    (cd "$dossier" && timeout 10 java -Dstdout.encoding=UTF-8 -cp "$TRAVAIL/classes" Main < "$scenario") > "$sortie"
+    (cd "$dossier" && timeout 10 java -Dstdout.encoding=UTF-8 -cp "$CLASSES" Main < "$scenario") > "$sortie"
     if [ -f "$dossier/taches.csv" ]; then
         echo "--- taches.csv ---" >> "$sortie"
         cat "$dossier/taches.csv" >> "$sortie"
