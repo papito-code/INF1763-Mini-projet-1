@@ -8,6 +8,7 @@ Aucun fichier de données trouvé (taches.csv). Démarrage avec une liste vide.
 6. Modifier une échéance 
 7. Retirer une échéance 
 8. Sauvergarder 
+10. Exporter vers Excel 
 9. Quitter 
 
 Choix : 
@@ -28,6 +29,7 @@ Statut : À faire
 6. Modifier une échéance 
 7. Retirer une échéance 
 8. Sauvergarder 
+10. Exporter vers Excel 
 9. Quitter 
 
 Choix : 
@@ -48,6 +50,7 @@ Statut : À faire
 6. Modifier une échéance 
 7. Retirer une échéance 
 8. Sauvergarder 
+10. Exporter vers Excel 
 9. Quitter 
 
 Choix : 
@@ -68,6 +71,7 @@ Statut : À faire
 6. Modifier une échéance 
 7. Retirer une échéance 
 8. Sauvergarder 
+10. Exporter vers Excel 
 9. Quitter 
 
 Choix : 
@@ -98,6 +102,7 @@ Statut : À faire
 6. Modifier une échéance 
 7. Retirer une échéance 
 8. Sauvergarder 
+10. Exporter vers Excel 
 9. Quitter 
 
 Choix : 

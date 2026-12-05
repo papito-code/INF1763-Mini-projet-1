@@ -8,6 +8,7 @@ Chargement réussi : 1 tâche(s) chargée(s) depuis taches.csv.
 6. Modifier une échéance 
 7. Retirer une échéance 
 8. Sauvergarder 
+10. Exporter vers Excel 
 9. Quitter 
 
 Choix : Identifiant de la tâche : Nouvelle priorité (Basse, Normale ou Élevée) : 
@@ -19,6 +20,7 @@ Choix : Identifiant de la tâche : Nouvelle priorité (Basse, Normale ou Élevé
 6. Modifier une échéance 
 7. Retirer une échéance 
 8. Sauvergarder 
+10. Exporter vers Excel 
 9. Quitter 
 
 Choix : Identifiant de la tâche : Nouvelle priorité (Basse, Normale ou Élevée) : 
@@ -30,6 +32,7 @@ Choix : Identifiant de la tâche : Nouvelle priorité (Basse, Normale ou Élevé
 6. Modifier une échéance 
 7. Retirer une échéance 
 8. Sauvergarder 
+10. Exporter vers Excel 
 9. Quitter 
 
 Choix : Identifiant de la tâche : Nouvelle priorité (Basse, Normale ou Élevée) : La tâche 1 a déjà la priorité Élevée. Aucune modification n'a été faite.
@@ -42,6 +45,7 @@ Choix : Identifiant de la tâche : Nouvelle priorité (Basse, Normale ou Élevé
 6. Modifier une échéance 
 7. Retirer une échéance 
 8. Sauvergarder 
+10. Exporter vers Excel 
 9. Quitter 
 
 Choix : Identifiant de la tâche : Nouvelle priorité (Basse, Normale ou Élevée) : 
@@ -53,6 +57,7 @@ Choix : Identifiant de la tâche : Nouvelle priorité (Basse, Normale ou Élevé
 6. Modifier une échéance 
 7. Retirer une échéance 
 8. Sauvergarder 
+10. Exporter vers Excel 
 9. Quitter 
 
 Choix : Identifiant de la tâche : Nouvelle priorité (Basse, Normale ou Élevée) : Priorité invalide. Choisissez Basse, Normale ou Élevée.
@@ -65,6 +70,7 @@ Choix : Identifiant de la tâche : Nouvelle priorité (Basse, Normale ou Élevé
 6. Modifier une échéance 
 7. Retirer une échéance 
 8. Sauvergarder 
+10. Exporter vers Excel 
 9. Quitter 
 
 Choix : 
@@ -83,6 +89,7 @@ Statut : À faire
 6. Modifier une échéance 
 7. Retirer une échéance 
 8. Sauvergarder 
+10. Exporter vers Excel 
 9. Quitter 
 
 Choix : 
