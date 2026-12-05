@@ -176,6 +176,12 @@ Essais du 5 décembre 2026 sur `c37286a`, avec Java 25.0.5.1 (Temurin) sous macO
 | 8 | Journal. Utiliser les essais 2, 5 et 7. Essayer aussi un choix de menu non numérique, une tâche déjà terminée, un CSV avec une priorité invalide et une sauvegarde avec `taches.csv` en lecture seule. | Les événements INFO, WARN et ERROR figurent dans `logs/taskflow.log` sans les titres ni les chemins de test. Les messages du journal restent hors de la console. | Le journal contient le démarrage et l’arrêt, le chargement, la sauvegarde et l’export réussis, les saisies refusées, la tâche déjà terminée, le CSV mal formé et les échecs d’écriture. Les titres et chemins témoins contrôlés sont absents du journal. La console garde les messages destinés à l’utilisateur. Les essais historiques détaillés figurent dans [Journal](#journal). | Conforme pour les cas rejoués. |
 | 9 | Message Log4j. Capturer la sortie standard et la sortie d’erreur du JAR lors des exports des scénarios 5 à 7. | Aucun message Log4j pendant l’export. | Les sorties d’erreur des trois exports sont vides. Aucun message Log4j, et les résultats attendus de l’export restent visibles en console. | Conforme. |
 
+## Vérification d’AN-02 — Identifiants non consécutifs
+
+| Données | Résultat attendu | Résultat observé | Conclusion |
+| --- | --- | --- | --- |
+| Créer un `taches.csv` avec deux tâches, d’identifiants 3 et 1 dans cet ordre. À l’option 3, saisir d’abord 2, puis 3. Sur la tâche 3, modifier la priorité, attribuer, modifier puis retirer l’échéance (options 4 à 7), puis sauvegarder (option 8). | L’identifiant 2 est refusé avec un message explicite. La tâche 3 est accessible dans les cinq options, et la tâche 1 reste intacte. | Avec Java 25, le refus de 2 est affiché et journalisé. Le CSV final contient la tâche 3 terminée, de priorité élevée et sans échéance, ainsi que la tâche 1 intacte. Les 13 scénarios rejouables passent sans différence. | Conforme. |
+
 ## Anomalies connues
 - Un titre contenant `;` casse le format du fichier de données (limite connue, documentée dans le README).
 - Les modifications non sauvegardées sont perdues à la fermeture, sans avertissement.
