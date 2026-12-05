@@ -23,6 +23,12 @@
       <artifactId>poi-ooxml</artifactId>
       <version>6.0.0</version>
     </dependency>
+    <!-- T-16 : redirige les journaux Log4j d'Apache POI vers SLF4J et Logback -->
+    <dependency>
+      <groupId>org.apache.logging.log4j</groupId>
+      <artifactId>log4j-to-slf4j</artifactId>
+      <version>2.26.1</version>
+    </dependency>
   </dependencies>
 
   <build>
