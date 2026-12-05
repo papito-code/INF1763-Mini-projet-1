@@ -5,6 +5,7 @@ import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -74,10 +75,17 @@ public class FichierTaches {
 
     private Tache ligneEnTache(String ligne, int numero) {
         String[] champs = ligne.split(";", -1);
-        if (champs.length != 5) {
+        if (champs.length < 5) {
             throw new IllegalArgumentException(
                     "ligne " + numero + ", 5 colonnes attendues au lieu de " + champs.length);
         }
+
+        // AN-01 : le titre peut contenir « ; ». Les autres colonnes n'en contiennent jamais,
+        // donc le titre correspond à tout ce qui se trouve entre la première colonne et les trois dernières.
+        int nbChamps = champs.length;
+        String titre = String.join(";", Arrays.copyOfRange(champs, 1, nbChamps - 3));
+        String texteEcheance = champs[nbChamps - 2];
+        String texteStatut = champs[nbChamps - 1];
 
         int id;
         try {
@@ -89,30 +97,30 @@ public class FichierTaches {
             throw new IllegalArgumentException("ligne " + numero + ", identifiant invalide");
         }
 
-        if (champs[1].isBlank()) {
+        if (titre.isBlank()) {
             throw new IllegalArgumentException("ligne " + numero + ", titre vide");
         }
 
-        String priorite = champs[2];
+        String priorite = champs[nbChamps - 3];
         if (!Priorite.estValide(priorite)) {
             throw new IllegalArgumentException("ligne " + numero + ", priorité invalide");
         }
 
         LocalDate echeance = null;
-        if (!champs[3].isEmpty()) {
+        if (!texteEcheance.isEmpty()) {
             try {
-                echeance = LocalDate.parse(champs[3]);
+                echeance = LocalDate.parse(texteEcheance);
             } catch (DateTimeParseException e) {
                 throw new IllegalArgumentException("ligne " + numero + ", échéance invalide");
             }
         }
 
-        Statut statut = Statut.depuisLibelle(champs[4]);
+        Statut statut = Statut.depuisLibelle(texteStatut);
         if (statut == null) {
             throw new IllegalArgumentException("ligne " + numero + ", statut invalide");
         }
 
-        Tache tache = new Tache(id, champs[1], priorite, echeance);
+        Tache tache = new Tache(id, titre, priorite, echeance);
         tache.setStatut(statut);
         return tache;
     }

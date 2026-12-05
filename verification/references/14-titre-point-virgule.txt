@@ -1,0 +1,79 @@
+Chargement réussi : 2 tâche(s) chargée(s) depuis taches.csv.
+
+1. Ajouter une tâche 
+2. Afficher les tâches 
+3. Terminer une tâche 
+4. Modifier la priorité 
+5. Attribuer une échéance 
+6. Modifier une échéance 
+7. Retirer une échéance 
+8. Sauvergarder 
+10. Exporter vers Excel 
+9. Quitter 
+
+Choix : 
+Tâche 1 : 
+Titre : Courses; pain et lait
+Priorite : Normale
+Date d'échéance : Aucune
+Statut : À faire
+
+Tâche 2 : 
+Titre : Réunion
+Priorite : Élevée
+Date d'échéance : 2099-01-15
+Statut : À faire
+
+
+1. Ajouter une tâche 
+2. Afficher les tâches 
+3. Terminer une tâche 
+4. Modifier la priorité 
+5. Attribuer une échéance 
+6. Modifier une échéance 
+7. Retirer une échéance 
+8. Sauvergarder 
+10. Exporter vers Excel 
+9. Quitter 
+
+Choix : 
+Titre : Priorité (1 = Basse, 2 = Normale, 3 = Élevée) [Entrée = Normale] : Échéance (AAAA-MM-JJ) [Entrée = aucune] : 
+Tâche ajoutée avec succès.
+Identifiant : 3
+Titre : Appeler; puis écrire
+Priorité : Normale
+Échéance : Aucune
+Statut : À faire
+
+
+1. Ajouter une tâche 
+2. Afficher les tâches 
+3. Terminer une tâche 
+4. Modifier la priorité 
+5. Attribuer une échéance 
+6. Modifier une échéance 
+7. Retirer une échéance 
+8. Sauvergarder 
+10. Exporter vers Excel 
+9. Quitter 
+
+Choix : 
+Sauvegarde réussie : 3 tâche(s) enregistrée(s).
+
+1. Ajouter une tâche 
+2. Afficher les tâches 
+3. Terminer une tâche 
+4. Modifier la priorité 
+5. Attribuer une échéance 
+6. Modifier une échéance 
+7. Retirer une échéance 
+8. Sauvergarder 
+10. Exporter vers Excel 
+9. Quitter 
+
+Choix : 
+Au revoir !
+--- taches.csv ---
+1;Courses; pain et lait;Normale;;À faire
+2;Réunion;Élevée;2099-01-15;À faire
+3;Appeler; puis écrire;Normale;;À faire

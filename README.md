@@ -20,9 +20,10 @@ Application Java en console pour gérer une liste de tâches (INF1763, mini-proj
 Depuis la racine du projet :
 
     ./mvnw clean package
-    java -jar target/taskflow-1.1.0-SNAPSHOT.jar
+    ./mvnw -q compile dependency:build-classpath -Dmdep.outputFile=target/classpath.txt
+    java -cp "target/classes:$(cat target/classpath.txt)" Main
 
-Sous Windows, remplacez `./mvnw` par `mvnw.cmd`.
+Ces commandes sont pour macOS et Linux. La première suffit pour construire le projet.
 
 Lancez toujours l'application depuis la racine du projet : le fichier de données `taches.csv` est créé et lu dans le dossier courant.
 
@@ -79,7 +80,7 @@ Chaque tâche a : un identifiant (attribué automatiquement), un titre, une prio
 L'application écrit son journal dans `logs/taskflow.log`, dans le dossier d'où elle est lancée. Rien du journal ne s'affiche dans la console. Il contient les identifiants des tâches, pas leur contenu.
 
 ## Limites connues
-- Un titre contenant `;` est sauvegardé tel quel ; au rechargement, tout le fichier est refusé (AN-01).
+- Aucune limite connue sur le format des titres : un titre peut contenir `;`. Au rechargement, la première colonne est l'identifiant, les trois dernières sont la priorité, l'échéance et le statut, et tout ce qui se trouve entre les deux forme le titre (AN-01, corrigée).
 
 ## Documentation
 - Construction Maven : `docs/build.md`
