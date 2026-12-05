@@ -6,9 +6,15 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 public class FichierTaches {
+
+    private static final Logger LOG = LoggerFactory.getLogger(FichierTaches.class);
 
     private static final Path CHEMIN = Path.of("taches.csv");
 
@@ -38,17 +44,30 @@ public class FichierTaches {
         Set<Integer> identifiantsVus = new HashSet<>();
         int numero = 0;
 
-        for (String ligne : Files.readAllLines(CHEMIN, StandardCharsets.UTF_8)) {
+        List<String> lignes;
+        try {
+            lignes = Files.readAllLines(CHEMIN, StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            LOG.error("Fichier de données {} illisible", CHEMIN, e);
+            throw e;
+        }
+
+        for (String ligne : lignes) {
             numero++;
             if (ligne.isBlank()) {
                 continue;
             }
-            Tache tache = ligneEnTache(ligne, numero);
-            if (!identifiantsVus.add(tache.getId())) {
-                throw new IllegalArgumentException(
-                        "ligne " + numero + ", identifiant en double (" + tache.getId() + ")");
+            try {
+                Tache tache = ligneEnTache(ligne, numero);
+                if (!identifiantsVus.add(tache.getId())) {
+                    throw new IllegalArgumentException(
+                            "ligne " + numero + ", identifiant en double (" + tache.getId() + ")");
+                }
+                taches.add(tache);
+            } catch (IllegalArgumentException e) {
+                LOG.error("Fichier de données {} mal formé à la ligne {}", CHEMIN, numero, e);
+                throw e;
             }
-            taches.add(tache);
         }
         return taches;
     }
