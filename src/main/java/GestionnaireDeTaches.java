@@ -2,7 +2,12 @@ import java.text.Normalizer;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 public class GestionnaireDeTaches {
+
+    private static final Logger LOG = LoggerFactory.getLogger(GestionnaireDeTaches.class);
 
     private ArrayList<Tache> taches = new ArrayList<>();
     private int prochainId = 1;
@@ -12,6 +17,7 @@ public class GestionnaireDeTaches {
         Tache tache = new Tache(prochainId, titre, priorite, echeance);
         taches.add(tache);
         prochainId++;
+        LOG.info("Tâche {} ajoutée", tache.getId());
         return tache;
     }
 
@@ -33,6 +39,7 @@ public class GestionnaireDeTaches {
     private Tache trouverTacheExistante(int id) {
         Tache tache = trouverParId(id);
         if (tache == null) {
+            LOG.warn("Identifiant inconnu : {}", id);
             throw new IllegalArgumentException("Aucune tâche avec l'identifiant " + id + ".");
         }
         return tache;
@@ -42,6 +49,7 @@ public class GestionnaireDeTaches {
     public Tache terminerTache(int id) {
         Tache tache = trouverTacheExistante(id);
         if (tache.getStatut() == Statut.TERMINEE) {
+            LOG.warn("Tâche {} déjà terminée, aucune modification", id);
             throw new IllegalStateException(
                     "La tâche " + id + " est déjà terminée. Aucune modification n'est nécessaire.");
         }
@@ -55,6 +63,7 @@ public class GestionnaireDeTaches {
         Tache tache = trouverTacheExistante(id);
         String priorite = normaliserPriorite(saisie);
         if (priorite == null) {
+            LOG.warn("Priorité invalide refusée pour la tâche {}", id);
             throw new IllegalArgumentException("Priorité invalide. Choisissez " + Priorite.BASSE
                     + ", " + Priorite.NORMALE + " ou " + Priorite.ELEVEE + ".");
         }
