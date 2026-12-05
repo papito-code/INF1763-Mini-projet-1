@@ -66,7 +66,9 @@ Chaque tâche a : un identifiant (attribué automatiquement), un titre, une prio
 
 ## Export Excel
 - **Commande :** choix `10` du menu.
-- **Fichier produit :** `taches.xlsx`, créé dans le dossier d'où TaskFlow est lancé (comme `taches.csv`). Un fichier existant du même nom est remplacé.
+- **Fichier produit :** le nom est demandé (`taches.xlsx` avec Entrée ; `.xlsx` est ajouté s'il manque), relatif au dossier d'où TaskFlow est lancé. Un fichier existant du même nom est remplacé.
+- **Liste vide :** le classeur contient seulement la ligne d'en-tête.
+- **Échec :** un message s'affiche et l'erreur est journalisée.
 - **Contenu :** une ligne d'en-tête (Identifiant, Titre, Priorité, Échéance, Statut), puis une ligne par tâche. Une tâche sans échéance a une cellule « Échéance » vide.
 - **Bibliothèque :** Apache POI (`org.apache.poi:poi-ooxml`).
 
