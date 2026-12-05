@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.nio.file.InvalidPathException;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -363,19 +364,23 @@ public class InterfaceConsole {
         }
     }
 
-    // US-15 : exporte les tâches dans le classeur Excel taches.xlsx.
+    // US-15 et US-16 : exporte les tâches dans un classeur Excel.
     private void exporterExcel() {
-        ArrayList<Tache> taches = gestionnaire.getTaches();
-        Path chemin = Path.of(ExportExcel.NOM_PAR_DEFAUT);
-
         System.out.println();
+        System.out.print("Nom du fichier [Entrée = " + ExportExcel.NOM_PAR_DEFAUT + "] : ");
+        String nom = NomExport.completer(scanner.nextLine());
+
         try {
-            int nombreTaches = exportExcel.exporter(taches, chemin);
+            int nombreTaches = exportExcel.exporter(gestionnaire.getTaches(), Path.of(nom));
             LOG.info("Export Excel réussi : {} tâche(s) exportée(s)", nombreTaches);
-            System.out.println("Export réussi : " + nombreTaches + " tâche(s) exportée(s) dans "
-                    + ExportExcel.NOM_PAR_DEFAUT + ".");
-        } catch (IOException e) {
-            System.out.println("Échec de l'export vers " + ExportExcel.NOM_PAR_DEFAUT + ".");
+            System.out.println("Export réussi : " + nombreTaches + " tâche(s) exportée(s) dans " + nom + ".");
+        } catch (IOException | InvalidPathException e) {
+            // Le message de l'exception contient le chemin saisi : on journalise le type et la pile seulement.
+            Exception sansChemin = new IOException(e.getClass().getName());
+            sansChemin.setStackTrace(e.getStackTrace());
+            LOG.error("Échec de l'export Excel", sansChemin);
+            System.out.println("Échec de l'export vers " + nom
+                    + ". Vérifiez que le dossier existe et que le fichier n'est pas ouvert dans Excel.");
         }
     }
 
