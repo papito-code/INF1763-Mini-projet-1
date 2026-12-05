@@ -3,7 +3,7 @@
 # Rejoue les scénarios de verification/scenarios/ et compare chaque sortie
 # avec sa référence dans verification/references/.
 #
-#   verification/rejouer.sh                        compare avec les références
+#   verification/rejouer.sh                        compile avec Maven puis compare avec les références
 #   verification/rejouer.sh --references v1.0.0   régénère les références à partir de l'étiquette v1.0.0
 #
 # Chaque scénario part d'un dossier vide. Si verification/donnees/<scénario>.csv
@@ -45,11 +45,11 @@ if [ "$MODE" = "references" ]; then
     fi
     CLASSES="$TRAVAIL/classes"
 else
-    CLASSES="$RACINE/target/classes"
-    if [ ! -d "$CLASSES" ]; then
-        echo "Lancez d'abord : mvn clean package"
+    if ! (cd "$RACINE" && mvn -q -B compile); then
+        echo "Échec de la compilation Maven."
         exit 1
     fi
+    CLASSES="$RACINE/target/classes"
 fi
 
 executer() {
