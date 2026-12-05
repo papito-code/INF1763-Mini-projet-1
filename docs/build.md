@@ -27,7 +27,7 @@ Sous Windows, la commande équivalente est `mvnw.cmd clean package`.
 | `modelVersion` | Version du format du POM (4.0.0) |
 | `groupId` | Identifiant du groupe Maven : `ca.inf1763.equipe00` |
 | `artifactId` | Nom du projet : `taskflow` |
-| `version` | `1.1.0-SNAPSHOT` : version 1.1.0 en développement |
+| `version` | `1.1.0` : version livrée (`1.1.0-SNAPSHOT` pendant le développement) |
 | `project.build.sourceEncoding` | Lecture des fichiers sources en UTF-8 |
 | `maven.compiler.release` | Compilation pour Java 25 |
 | `dependencies` | Bibliothèques utilisées par le projet |
@@ -61,9 +61,17 @@ Sous Windows, la commande équivalente est `mvnw.cmd clean package`.
 
 **Choix de la version.** Le POM fixe Apache POI à 6.0.0, version utilisée pour vérifier l’export avec le JDK 25. Les classes `XSSFWorkbook`, `Sheet`, `Row` et `Cell` servent à créer le classeur, les lignes et les cellules.
 
+### Pont Log4j vers SLF4J (T-16)
+
+| Dépendance | Version | Rôle |
+| --- | --- | --- |
+| `org.apache.logging.log4j:log4j-to-slf4j` | 2.26.1 | Transmet à SLF4J les journaux qu'Apache POI émet avec l'API Log4j |
+
+Voir la section « Problème Log4j » ci-dessous.
+
 ### Arbre des dépendances
 
-Extrait de `./mvnw dependency:tree` pour le POM intégrant US-15 et T-17 :
+Extrait de `./mvnw dependency:tree` pour le POM intégrant US-15 et T-17, avant l'ajout du pont Log4j (T-16) et le passage à la version 1.1.0 :
 
 ```text
 ca.inf1763.equipe00:taskflow:jar:1.1.0-SNAPSHOT
@@ -84,18 +92,18 @@ ca.inf1763.equipe00:taskflow:jar:1.1.0-SNAPSHOT
 
 À la phase `package`, `maven-jar-plugin` assemble d’abord les classes et les ressources. L’objectif `shade` de `maven-shade-plugin` ajoute les dépendances, fusionne leurs déclarations de services et inscrit `Main` comme classe de démarrage dans le manifeste. Le JAR exécutable remplace l’artefact principal dans `target/`.
 
-Après la construction, pour la version de développement :
+Après la construction :
 
 ```bash
-java -jar target/taskflow-1.1.0-SNAPSHOT.jar
+java -jar target/taskflow-1.1.0.jar
 ```
 
-Le nom du fichier devient `taskflow-1.1.0.jar` lorsque le POM passe à la version `1.1.0`. L’exécution du JAR requiert Java 25.
+Pendant le développement (version `1.1.0-SNAPSHOT`), le fichier s’appelait `taskflow-1.1.0-SNAPSHOT.jar`. L’exécution du JAR requiert Java 25.
 
 ## Problème Log4j
 
-Lors d’un export Excel avec le JAR exécutable, la sortie d’erreur affiche `Log4j API could not find a logging provider.` Le classeur est tout de même généré. Apache POI utilise l’API Log4j, tandis que TaskFlow utilise SLF4J avec Logback. Le POM actuel apporte `log4j-api` via POI et aucun fournisseur Log4j ne prend en charge ses messages.
+Lors d’un export Excel avec le JAR exécutable, la sortie d’erreur affichait `Log4j API could not find a logging provider.` Le classeur était tout de même généré. Apache POI utilise l’API Log4j, tandis que TaskFlow utilise SLF4J avec Logback. Le POM apportait `log4j-api` via POI, et aucun fournisseur Log4j ne prenait en charge ses messages.
 
 **Solution (T-16).** Ajout de `org.apache.logging.log4j:log4j-to-slf4j` 2.26.1, la même version que le `log4j-api` amené par POI. Ce pont implémente l'API Log4j et transmet ses messages à SLF4J : tous les journaux de l'application passent ainsi par Logback, dans `logs/taskflow.log`. On n'ajoute pas `log4j-core`, qui serait une deuxième implémentation de journalisation.
 
-Vérification (scénario 9 de la section 8 de l'énoncé) : un export avec le JAR ne doit plus afficher de message Log4j.
+Vérification (scénario 9 de la section 8 de l'énoncé) : un export lancé depuis `taskflow-1.1.0.jar` n’affiche plus aucun message Log4j.
