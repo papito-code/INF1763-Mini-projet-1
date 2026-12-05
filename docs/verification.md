@@ -160,6 +160,12 @@ Essai fait le 2026-12-04, au commit `f0c1071` de la branche `feature/T-15-journa
 | J.4 | `chmod 444 taches.csv`, relancer, ajouter une tâche, option 8 | Message d'échec en console ; ERROR avec l'exception dans le journal | Console : « Échec de la sauvegarde : Impossible d'écrire dans taches.csv (taches.csv)… » ; journal : `ERROR InterfaceConsole - Échec de la sauvegarde de taches.csv` suivi de `java.nio.file.AccessDeniedException: taches.csv` | Conforme |
 | J.5 | Sorties console des essais J.1 à J.4 ; `bash verification/rejouer.sh` | Aucune ligne du journal dans la console ; sorties identiques aux références | Aucune ligne de journal ni message de Logback dans la console ; « 12 scénarios rejoués, 0 avec une différence. » | Conforme |
 
+## Vérification d’AN-01 — Titres contenant des points-virgules
+
+Le scénario `14-titre-point-virgule` charge un fichier avec le titre `Courses; pain et lait`, affiche les tâches, ajoute `Appeler; puis écrire` et sauvegarde. Les titres attendus sont présents intégralement à l’affichage et dans le CSV. Avec Java 25, les 14 scénarios rejouables passent sans différence.
+
+Un second essai sauvegarde le titre `;Appeler;; puis écrire;`, quitte l’application, puis relance et affiche la liste. Le titre rechargé est identique, y compris les points-virgules au début, au milieu et à la fin.
+
 ## Vérifications du mini-projet 2
 
 Essais du 5 décembre 2026 sur `c37286a`, avec Java 25.0.5.1 (Temurin) sous macOS arm64. Le projet a été construit dans un clone local neuf avec Maven Wrapper et un cache Maven déjà alimenté. Les lancements du JAR ont été faits dans des dossiers temporaires distincts. Le tableau reprend la numérotation de la section 8 de l’énoncé.
@@ -183,5 +189,4 @@ Essais du 5 décembre 2026 sur `c37286a`, avec Java 25.0.5.1 (Temurin) sous macO
 | Créer un `taches.csv` avec deux tâches, d’identifiants 3 et 1 dans cet ordre. À l’option 3, saisir d’abord 2, puis 3. Sur la tâche 3, modifier la priorité, attribuer, modifier puis retirer l’échéance (options 4 à 7), puis sauvegarder (option 8). | L’identifiant 2 est refusé avec un message explicite. La tâche 3 est accessible dans les cinq options, et la tâche 1 reste intacte. | Avec Java 25, le refus de 2 est affiché et journalisé. Le CSV final contient la tâche 3 terminée, de priorité élevée et sans échéance, ainsi que la tâche 1 intacte. Les 13 scénarios rejouables passent sans différence. | Conforme. |
 
 ## Anomalies connues
-- Un titre contenant `;` casse le format du fichier de données (limite connue, documentée dans le README).
 - Les modifications non sauvegardées sont perdues à la fermeture, sans avertissement.
