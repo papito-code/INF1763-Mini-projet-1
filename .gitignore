@@ -9,3 +9,6 @@ bin/
 **/.DS_Store
 # Données de départ des scénarios de vérification
 !verification/donnees/*.csv
+
+target/
+logs/

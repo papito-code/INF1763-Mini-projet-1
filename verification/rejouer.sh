@@ -3,7 +3,7 @@
 # Rejoue les scénarios de verification/scenarios/ et compare chaque sortie
 # avec sa référence dans verification/references/.
 #
-#   verification/rejouer.sh                        compare avec les références
+#   verification/rejouer.sh                        compile avec Maven puis compare avec les références
 #   verification/rejouer.sh --references v1.0.0   régénère les références à partir de l'étiquette v1.0.0
 #
 # Chaque scénario part d'un dossier vide. Si verification/donnees/<scénario>.csv
@@ -33,14 +33,23 @@ if [ "${1:-}" = "--references" ]; then
     SOURCES="$TRAVAIL/version/src"
 fi
 
-mkdir -p "$TRAVAIL/classes"
-find "$SOURCES" -name '*.java' -print0 |
-    while IFS= read -r -d '' fichier; do
-        printf '"%s"\n' "$fichier"
-    done > "$TRAVAIL/sources.txt"
-if ! javac -encoding UTF-8 -d "$TRAVAIL/classes" @"$TRAVAIL/sources.txt"; then
-    echo "Échec de la compilation."
-    exit 1
+if [ "$MODE" = "references" ]; then
+    mkdir -p "$TRAVAIL/classes"
+    find "$SOURCES" -name '*.java' -print0 |
+        while IFS= read -r -d '' fichier; do
+            printf '"%s"\n' "$fichier"
+        done > "$TRAVAIL/sources.txt"
+    if ! javac -encoding UTF-8 -d "$TRAVAIL/classes" @"$TRAVAIL/sources.txt"; then
+        echo "Échec de la compilation."
+        exit 1
+    fi
+    CLASSES="$TRAVAIL/classes"
+else
+    if ! (cd "$RACINE" && mvn -q -B compile); then
+        echo "Échec de la compilation Maven."
+        exit 1
+    fi
+    CLASSES="$RACINE/target/classes"
 fi
 
 executer() {
@@ -52,7 +61,7 @@ executer() {
     if [ -f "$VERIF/donnees/$nom.csv" ]; then
         cp "$VERIF/donnees/$nom.csv" "$dossier/taches.csv"
     fi
-    (cd "$dossier" && timeout 10 java -Dstdout.encoding=UTF-8 -cp "$TRAVAIL/classes" Main < "$scenario") > "$sortie"
+    (cd "$dossier" && timeout 10 java -Dstdout.encoding=UTF-8 -cp "$CLASSES" Main < "$scenario") > "$sortie"
     if [ -f "$dossier/taches.csv" ]; then
         echo "--- taches.csv ---" >> "$sortie"
         cat "$dossier/taches.csv" >> "$sortie"
