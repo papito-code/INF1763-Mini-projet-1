@@ -137,6 +137,17 @@ Après chaque scénario exécuté, l'état des tâches a été contrôlé avec l
 | 12.1 | Sauvegarder une fois, quitter, `chmod 444 taches.csv`, relancer, ajouter une tâche, option 8 | Message d'échec, aucun « Sauvegarde réussie » | Message d'échec affiché, aucun message de réussite | Conforme |
 | 12.2 | `chmod 644 taches.csv`, relancer, ajouter une tâche, option 8 | « Sauvegarde réussie : N tâche(s) enregistrée(s). » | Message de réussite affiché | Conforme |
 
+## Scénario 13 : Données de la version 1.0.0
+
+Essai fait le 2026-12-04, à partir du commit `accfcc7` de `main`. Le fichier `verification/donnees/13-donnees-v1.0.0.csv` a été produit par la version 1.0.0 elle-même (étiquette `v1.0.0`), et non écrit à la main. Il contient quatre tâches : priorités Élevée, Basse et Normale, avec et sans échéance (dates en 2099), une tâche terminée et trois à faire, et des titres accentués. Le scénario `verification/scenarios/13-donnees-v1.0.0.txt` affiche les tâches, sauvegarde sans rien modifier, puis quitte ; sa référence a été produite avec `bash verification/rejouer.sh --references v1.0.0`.
+
+| # | Données | Résultat attendu | Résultat observé | Conclusion |
+|---|---|---|---|---|
+| 13.1 | `13-donnees-v1.0.0.csv` comme `taches.csv`, démarrer, option 2 | « Chargement réussi : 4 tâche(s) chargée(s) depuis taches.csv. » ; les quatre tâches affichées avec identifiant, titre, priorité, échéance ou « Aucune », statut | Chargement réussi ; les quatre tâches affichées avec tous leurs champs, accents compris | Conforme |
+| 13.2 | Option 8 sans modification, puis option 9 | Fichier réécrit identique à l'original | Avec la version 1.0.0 : le `taches.csv` réécrit, extrait de la référence, est identique octet pour octet au fichier d'origine (`diff` vide, 219 octets). Avec la version actuelle construite par `./mvnw` : `bash verification/rejouer.sh` donne « 13 scénarios rejoués, 0 avec une différence. » | Conforme |
+
+Conclusion : la version actuelle recharge et réécrit un fichier de données de la version 1.0.0 sans perte, exactement comme la version 1.0.0 elle-même.
+
 ## Anomalies connues
 - Un titre contenant `;` casse le format du fichier de données (limite connue, documentée dans le README).
 - Les modifications non sauvegardées sont perdues à la fermeture, sans avertissement.
