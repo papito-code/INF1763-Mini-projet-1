@@ -45,11 +45,25 @@ if [ "$MODE" = "references" ]; then
     fi
     CLASSES="$TRAVAIL/classes"
 else
-    if ! (cd "$RACINE" && ./mvnw -q -B compile); then
+    if ! (cd "$RACINE" && ./mvnw -q -B compile dependency:copy-dependencies -DincludeScope=runtime); then
         echo "Échec de la compilation Maven."
         exit 1
     fi
-    CLASSES="$RACINE/target/classes"
+    SEPARATEUR="$(java -XshowSettings:properties -version 2>&1 | tr -d '\r' | sed -n 's/^ *path\.separator = //p')"
+    chemin_java() {
+        if command -v cygpath > /dev/null 2>&1; then
+            cygpath -w "$1"
+        else
+            printf '%s\n' "$1"
+        fi
+    }
+    if command -v cygpath > /dev/null 2>&1; then
+        JOKER='\*'
+    else
+        JOKER='/*'
+    fi
+    # cygpath -w remplace « * » par un caractère privé (U+F02A) : le joker est ajouté après la conversion.
+    CLASSES="$(chemin_java "$RACINE/target/classes")$SEPARATEUR$(chemin_java "$RACINE/target/dependency")$JOKER"
 fi
 
 executer() {
@@ -61,7 +75,7 @@ executer() {
     if [ -f "$VERIF/donnees/$nom.csv" ]; then
         cp "$VERIF/donnees/$nom.csv" "$dossier/taches.csv"
     fi
-    (cd "$dossier" && timeout 10 java -Dstdout.encoding=UTF-8 -cp "$CLASSES" Main < "$scenario") > "$sortie"
+    (cd "$dossier" && MSYS_NO_PATHCONV=1 timeout 10 java -Dstdout.encoding=UTF-8 -cp "$CLASSES" Main < "$scenario") > "$sortie"
     if [ -f "$dossier/taches.csv" ]; then
         echo "--- taches.csv ---" >> "$sortie"
         cat "$dossier/taches.csv" >> "$sortie"
