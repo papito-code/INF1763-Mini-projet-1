@@ -1,0 +1,68 @@
+Chargement réussi : 4 tâche(s) chargée(s) depuis taches.csv.
+
+1. Ajouter une tâche 
+2. Afficher les tâches 
+3. Terminer une tâche 
+4. Modifier la priorité 
+5. Attribuer une échéance 
+6. Modifier une échéance 
+7. Retirer une échéance 
+8. Sauvergarder 
+9. Quitter 
+
+Choix : 
+Tâche 1 : 
+Titre : Réviser l'examen de génie logiciel
+Priorite : Élevée
+Date d'échéance : 2099-03-15
+Statut : À faire
+
+Tâche 2 : 
+Titre : Acheter du café
+Priorite : Basse
+Date d'échéance : Aucune
+Statut : Terminée
+
+Tâche 3 : 
+Titre : Préparer la présentation d'équipe
+Priorite : Normale
+Date d'échéance : 2099-12-31
+Statut : À faire
+
+Tâche 4 : 
+Titre : Écrire le rapport d'étape
+Priorite : Normale
+Date d'échéance : Aucune
+Statut : À faire
+
+
+1. Ajouter une tâche 
+2. Afficher les tâches 
+3. Terminer une tâche 
+4. Modifier la priorité 
+5. Attribuer une échéance 
+6. Modifier une échéance 
+7. Retirer une échéance 
+8. Sauvergarder 
+9. Quitter 
+
+Choix : 
+Sauvegarde réussie : 4 tâche(s) enregistrée(s).
+
+1. Ajouter une tâche 
+2. Afficher les tâches 
+3. Terminer une tâche 
+4. Modifier la priorité 
+5. Attribuer une échéance 
+6. Modifier une échéance 
+7. Retirer une échéance 
+8. Sauvergarder 
+9. Quitter 
+
+Choix : 
+Au revoir !
+--- taches.csv ---
+1;Réviser l'examen de génie logiciel;Élevée;2099-03-15;À faire
+2;Acheter du café;Basse;;Terminée
+3;Préparer la présentation d'équipe;Normale;2099-12-31;À faire
+4;Écrire le rapport d'étape;Normale;;À faire
