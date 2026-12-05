@@ -96,4 +96,6 @@ Le nom du fichier devient `taskflow-1.1.0.jar` lorsque le POM passe à la versio
 
 Lors d’un export Excel avec le JAR exécutable, la sortie d’erreur affiche `Log4j API could not find a logging provider.` Le classeur est tout de même généré. Apache POI utilise l’API Log4j, tandis que TaskFlow utilise SLF4J avec Logback. Le POM actuel apporte `log4j-api` via POI et aucun fournisseur Log4j ne prend en charge ses messages.
 
-La correction est suivie dans [T-16 (#77)](https://github.com/papito-code/INF1763-Mini-projet-1/issues/77). Elle doit acheminer les messages de POI vers SLF4J et Logback. Le scénario 9 de la section 8 de l’énoncé vérifie que l’export réussit sans afficher le message Log4j.
+**Solution (T-16).** Ajout de `org.apache.logging.log4j:log4j-to-slf4j` 2.26.1, la même version que le `log4j-api` amené par POI. Ce pont implémente l'API Log4j et transmet ses messages à SLF4J : tous les journaux de l'application passent ainsi par Logback, dans `logs/taskflow.log`. On n'ajoute pas `log4j-core`, qui serait une deuxième implémentation de journalisation.
+
+Vérification (scénario 9 de la section 8 de l'énoncé) : un export avec le JAR ne doit plus afficher de message Log4j.
