@@ -20,10 +20,9 @@ Application Java en console pour gérer une liste de tâches (INF1763, mini-proj
 Depuis la racine du projet :
 
     ./mvnw clean package
-    ./mvnw -q compile dependency:build-classpath -Dmdep.outputFile=target/classpath.txt
-    java -cp "target/classes:$(cat target/classpath.txt)" Main
+    java -jar target/taskflow-1.1.0-SNAPSHOT.jar
 
-Ces commandes sont pour macOS et Linux. La première suffit pour construire le projet.
+Sous Windows, remplacez `./mvnw` par `mvnw.cmd`.
 
 Lancez toujours l'application depuis la racine du projet : le fichier de données `taches.csv` est créé et lu dans le dossier courant.
 
