@@ -12,3 +12,4 @@ bin/
 
 target/
 logs/
+dependency-reduced-pom.xml
