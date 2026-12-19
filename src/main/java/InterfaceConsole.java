@@ -27,13 +27,21 @@ public class InterfaceConsole {
     private final Scanner scanner;
     private final GestionnaireDeTaches gestionnaire;
     private final FichierTaches fichier;
+    private final Path dossierExports;
     private final ExportExcel exportExcel = new ExportExcel();
 
     public InterfaceConsole(Scanner scanner, GestionnaireDeTaches gestionnaire, FichierTaches fichier) {
+        this(scanner, gestionnaire, fichier, Path.of("."));
+    }
+
+    public InterfaceConsole(Scanner scanner, GestionnaireDeTaches gestionnaire,
+                            FichierTaches fichier, Path dossierExports) {
         this.scanner = scanner;
         this.gestionnaire = gestionnaire;
         this.fichier = fichier;
+        this.dossierExports = dossierExports;
     }
+
 
     public void demarrer() {
         while (true) {
@@ -371,7 +379,8 @@ public class InterfaceConsole {
         String nom = NomExport.completer(scanner.nextLine());
 
         try {
-            int nombreTaches = exportExcel.exporter(gestionnaire.getTaches(), Path.of(nom));
+            Path cheminExport = dossierExports.resolve(nom);
+            int nombreTaches = exportExcel.exporter(gestionnaire.getTaches(), cheminExport);
             LOG.info("Export Excel réussi : {} tâche(s) exportée(s)", nombreTaches);
             System.out.println("Export réussi : " + nombreTaches + " tâche(s) exportée(s) dans " + nom + ".");
         } catch (IOException | InvalidPathException e) {

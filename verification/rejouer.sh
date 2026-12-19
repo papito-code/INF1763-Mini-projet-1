@@ -12,6 +12,7 @@
 # la sauvegarde.
 
 set -u
+: "${RAPPORTS_CLE:?La variable RAPPORTS_CLE doit être définie avant de lancer les vérifications.}"
 
 RACINE="$(cd "$(dirname "$0")/.." && pwd)"
 VERIF="$RACINE/verification"
