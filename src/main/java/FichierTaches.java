@@ -19,19 +19,18 @@ public class FichierTaches {
 
     private static final Path CHEMIN_PAR_DEFAUT = Path.of("taches.csv");
 
-    private final Path CHEMIN;
+    private final Path chemin;
 
     public FichierTaches() {
         this(CHEMIN_PAR_DEFAUT);
     }
 
-    // Permet aux tests (et plus tard à la configuration) de choisir le fichier.
     public FichierTaches(Path chemin) {
-        this.CHEMIN = chemin;
+        this.chemin = chemin;
     }
 
     public boolean fichierExiste() {
-        return Files.exists(CHEMIN);
+        return Files.exists(chemin);
     }
 
     public String tacheEnLigne(Tache tache) {
@@ -46,7 +45,7 @@ public class FichierTaches {
             lignesCsv.add(tacheEnLigne(tache));
         }
 
-        Files.write(CHEMIN, lignesCsv, StandardCharsets.UTF_8);
+        Files.write(chemin, lignesCsv, StandardCharsets.UTF_8);
         return lignesCsv.size();
     }
 
@@ -58,9 +57,9 @@ public class FichierTaches {
 
         List<String> lignes;
         try {
-            lignes = Files.readAllLines(CHEMIN, StandardCharsets.UTF_8);
+            lignes = Files.readAllLines(chemin, StandardCharsets.UTF_8);
         } catch (IOException e) {
-            LOG.error("Fichier de données {} illisible", CHEMIN, e);
+            LOG.error("Fichier de données {} illisible", chemin, e);
             throw e;
         }
 
@@ -77,7 +76,7 @@ public class FichierTaches {
                 }
                 taches.add(tache);
             } catch (IllegalArgumentException e) {
-                LOG.error("Fichier de données {} mal formé à la ligne {}", CHEMIN, numero, e);
+                LOG.error("Fichier de données {} mal formé à la ligne {}", chemin, numero, e);
                 throw e;
             }
         }
