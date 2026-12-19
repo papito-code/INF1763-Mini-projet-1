@@ -52,4 +52,11 @@ public class Tache {
         this.echeance = null;
     }
 
+    public boolean estEnRetard(LocalDate aujourdhui) {
+        if (aujourdhui == null) {
+            throw new IllegalArgumentException("La date du jour est obligatoire.");
+        }
+        return echeance != null && echeance.isBefore(aujourdhui) && statut == Statut.A_FAIRE;
+    }
+
 }
