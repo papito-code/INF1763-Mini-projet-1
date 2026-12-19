@@ -17,7 +17,17 @@ public class FichierTaches {
 
     private static final Logger LOG = LoggerFactory.getLogger(FichierTaches.class);
 
-    private static final Path CHEMIN = Path.of("taches.csv");
+    private static final Path CHEMIN_PAR_DEFAUT = Path.of("taches.csv");
+
+    private final Path CHEMIN;
+
+    public FichierTaches() {
+        this(CHEMIN_PAR_DEFAUT);
+    }
+
+    public FichierTaches(Path chemin) {
+        this.CHEMIN = chemin;
+    }
 
     public boolean fichierExiste() {
         return Files.exists(CHEMIN);
