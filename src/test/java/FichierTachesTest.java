@@ -42,21 +42,29 @@ class FichierTachesTest {
     @Test
     @DisplayName("fichierExiste reflète la présence du fichier")
     void fichierExiste() throws IOException {
-        assertFalse(fichierTaches.fichierExiste());
+        // Arrange : le dossier temporaire est vide.
+        boolean avant = fichierTaches.fichierExiste();
 
+        // Act
         ecrire("1;A;Basse;;À faire");
+        boolean apres = fichierTaches.fichierExiste();
 
-        assertTrue(fichierTaches.fichierExiste());
+        // Assert
+        assertFalse(avant);
+        assertTrue(apres);
     }
 
     @Test
     @DisplayName("Un fichier valide est chargé avec tous ses champs")
     void chargerFichierValide() throws IOException {
+        // Arrange
         ecrire("1;Écrire le rapport;Élevée;2026-12-31;À faire",
                 "2;Appeler le client;Basse;;Terminée");
 
+        // Act
         ArrayList<Tache> taches = fichierTaches.charger();
 
+        // Assert
         assertAll(
                 () -> assertEquals(2, taches.size()),
                 () -> assertEquals("Écrire le rapport", taches.get(0).getTitre()),
@@ -69,38 +77,76 @@ class FichierTachesTest {
     }
 
     @Test
+    @DisplayName("Le fichier de la version 1.0.0 conserve ses quatre tâches et tous leurs champs")
+    void chargerDonneesVersion100() throws IOException {
+        // Arrange
+        Path source = Path.of("verification", "donnees", "13-donnees-v1.0.0.csv");
+        Files.copy(source, fichier);
+        Tache cafe = new Tache(2, "Acheter du café", Priorite.BASSE, null);
+        cafe.setStatut(Statut.TERMINEE);
+        List<Tache> attendues = List.of(
+                new Tache(1, "Réviser l'examen de génie logiciel", Priorite.ELEVEE, LocalDate.of(2099, 3, 15)),
+                cafe,
+                new Tache(3, "Préparer la présentation d'équipe", Priorite.NORMALE, LocalDate.of(2099, 12, 31)),
+                new Tache(4, "Écrire le rapport d'étape", Priorite.NORMALE, null)
+        );
+
+        // Act
+        List<Tache> rechargees = fichierTaches.charger();
+
+        // Assert
+        verifierTaches(attendues, rechargees);
+    }
+
+    @Test
     @DisplayName("Un titre contenant un point-virgule est rechargé intact")
     void titreAvecPointVirgule() throws IOException {
+        // Arrange
         ecrire("1;Acheter pain; lait;Normale;;À faire");
 
+        // Act
         ArrayList<Tache> taches = fichierTaches.charger();
 
+        // Assert
         assertEquals("Acheter pain; lait", taches.get(0).getTitre());
     }
 
     @Test
     @DisplayName("Les lignes vides sont ignorées")
     void ignorerLignesVides() throws IOException {
+        // Arrange
         ecrire("1;A;Basse;;À faire", "", "2;B;Basse;;À faire");
 
-        assertEquals(2, fichierTaches.charger().size());
+        // Act
+        List<Tache> taches = fichierTaches.charger();
+
+        // Assert
+        assertEquals(2, taches.size());
     }
 
     @Test
     @DisplayName("Un fichier vide donne une liste vide")
     void fichierVide() throws IOException {
+        // Arrange
         ecrire();
 
-        assertTrue(fichierTaches.charger().isEmpty());
+        // Act
+        List<Tache> taches = fichierTaches.charger();
+
+        // Assert
+        assertTrue(taches.isEmpty());
     }
 
     @Test
     @DisplayName("Un identifiant en double est refusé avec le numéro de ligne")
     void identifiantEnDouble() throws IOException {
+        // Arrange
         ecrire("1;A;Basse;;À faire", "1;B;Basse;;À faire");
 
-        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> fichierTaches.charger());
+        // Act
+        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, fichierTaches::charger);
 
+        // Assert
         assertAll(
                 () -> assertTrue(e.getMessage().contains("ligne 2")),
                 () -> assertTrue(e.getMessage().contains("double"))
@@ -121,10 +167,13 @@ class FichierTachesTest {
     })
     @DisplayName("Une ligne mal formée est refusée avec un message précis")
     void ligneMalFormee(String ligne, String messageAttendu) throws IOException {
+        // Arrange
         ecrire(ligne);
 
-        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> fichierTaches.charger());
+        // Act
+        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, fichierTaches::charger);
 
+        // Assert
         assertAll(
                 () -> assertTrue(e.getMessage().contains("ligne 1")),
                 () -> assertTrue(e.getMessage().contains(messageAttendu.trim()), e.getMessage())
@@ -134,37 +183,61 @@ class FichierTachesTest {
     @Test
     @DisplayName("Charger un fichier absent lève une IOException")
     void chargerFichierAbsent() {
-        assertThrows(NoSuchFileException.class, () -> fichierTaches.charger());
+        // Arrange
+        assertFalse(Files.exists(fichier));
+
+        // Act et Assert
+        assertThrows(NoSuchFileException.class, fichierTaches::charger);
     }
 
     @Test
     @DisplayName("Sauvegarder puis recharger redonne les mêmes tâches")
     void sauvegarderPuisRecharger() throws IOException {
+        // Arrange
         GestionnaireDeTaches gestionnaire = new GestionnaireDeTaches();
         gestionnaire.ajouterTache("Écrire le rapport", Priorite.ELEVEE, LocalDate.of(2026, 12, 31));
         gestionnaire.ajouterTache("Appeler le client", Priorite.BASSE, null);
         gestionnaire.terminerTache(2);
 
+        // Act
         int nombre = fichierTaches.sauvegarder(gestionnaire.getTaches());
-        ArrayList<Tache> rechargees = fichierTaches.charger();
+        List<Tache> rechargees = fichierTaches.charger();
 
-        assertAll(
-                () -> assertEquals(2, nombre),
-                () -> assertEquals(2, rechargees.size()),
-                () -> assertEquals(LocalDate.of(2026, 12, 31), rechargees.get(0).getEcheance()),
-                () -> assertEquals(Statut.TERMINEE, rechargees.get(1).getStatut())
-        );
+        // Assert
+        assertEquals(2, nombre);
+        verifierTaches(gestionnaire.getTaches(), rechargees);
+    }
+
+    private static void verifierTaches(List<Tache> attendues, List<Tache> rechargees) {
+        assertEquals(attendues.size(), rechargees.size(), "Nombre de tâches");
+        for (int i = 0; i < attendues.size(); i++) {
+            Tache attendue = attendues.get(i);
+            Tache obtenue = rechargees.get(i);
+            assertAll("Tâche " + attendue.getId(),
+                    () -> assertEquals(attendue.getId(), obtenue.getId(), "Identifiant"),
+                    () -> assertEquals(attendue.getTitre(), obtenue.getTitre(), "Titre"),
+                    () -> assertEquals(attendue.getPriorite(), obtenue.getPriorite(), "Priorité"),
+                    () -> assertEquals(attendue.getEcheance(), obtenue.getEcheance(), "Échéance"),
+                    () -> assertEquals(attendue.getStatut(), obtenue.getStatut(), "Statut")
+            );
+        }
     }
 
     @Test
     @DisplayName("tacheEnLigne produit le format id;titre;priorité;échéance;statut")
     void tacheEnLigne() {
+        // Arrange
         Tache avec = new Tache(3, "A", Priorite.NORMALE, LocalDate.of(2027, 1, 5));
         Tache sans = new Tache(4, "B", Priorite.BASSE, null);
 
+        // Act
+        String ligneAvec = fichierTaches.tacheEnLigne(avec);
+        String ligneSans = fichierTaches.tacheEnLigne(sans);
+
+        // Assert
         assertAll(
-                () -> assertEquals("3;A;Normale;2027-01-05;À faire", fichierTaches.tacheEnLigne(avec)),
-                () -> assertEquals("4;B;Basse;;À faire", fichierTaches.tacheEnLigne(sans))
+                () -> assertEquals("3;A;Normale;2027-01-05;À faire", ligneAvec),
+                () -> assertEquals("4;B;Basse;;À faire", ligneSans)
         );
     }
 }
