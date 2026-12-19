@@ -5,8 +5,10 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
+import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class TacheTest {
@@ -62,5 +64,34 @@ class TacheTest {
 
         // Act et Assert
         assertThrows(IllegalArgumentException.class, () -> tache.estEnRetard(null));
+    }
+
+    @Test
+    @DisplayName("Une nouvelle tâche conserve ses données et commence au statut À faire")
+    void creationAvecEcheance() {
+        LocalDate date = LocalDate.of(2028, 2, 29);
+
+        Tache tache = new Tache(7, "Remettre le rapport", Priorite.ELEVEE, date);
+
+        assertAll(
+            () -> assertEquals(7, tache.getId()),
+            () -> assertEquals("Remettre le rapport", tache.getTitre()),
+            () -> assertEquals(Priorite.ELEVEE, tache.getPriorite()),
+            () -> assertEquals(date, tache.getEcheance()),
+            () -> assertEquals(Statut.A_FAIRE, tache.getStatut())
+        );
+    }
+
+    @Test
+    @DisplayName("Retirer l'échéance conserve le statut et la priorité de la tâche")
+    void retraitEcheance() {
+        Tache tache = new Tache(1, "Relire", Priorite.BASSE, LocalDate.of(2027, 1, 1));
+        tache.setStatut(Statut.TERMINEE);
+
+        tache.retirerEcheance();
+
+        assertNull(tache.getEcheance());
+        assertEquals(Statut.TERMINEE, tache.getStatut());
+        assertEquals(Priorite.BASSE, tache.getPriorite());
     }
 }
