@@ -140,6 +140,9 @@ public class GestionnaireDeTaches {
         }
     }
 
+    public int compterTachesEnRetard(LocalDate aujourdhui) {
+        return 0;
+    }
 
 
 }
