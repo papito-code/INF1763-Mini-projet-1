@@ -66,8 +66,8 @@ public class Main {
             }
         }
 
-        new InterfaceConsole(scanner, gestionnaire, fichier,
-                configuration.dossierExports()).demarrer();
+        new InterfaceConsole(scanner, gestionnaire, fichier, configuration.dossierExports(),
+                configuration.rapportsUrl(), configuration.rapportsCle()).demarrer();
 
         scanner.close();
         LOG.info("Arrêt de TaskFlow");
