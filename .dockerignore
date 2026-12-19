@@ -1,0 +1,5 @@
+# Seul le JAR construit par Maven est nécessaire à l'image.
+**
+!target/
+target/**
+!target/taskflow-*.jar

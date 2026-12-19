@@ -9,6 +9,7 @@ Aucun fichier de données trouvé (taches.csv). Démarrage avec une liste vide.
 7. Retirer une échéance 
 8. Sauvergarder 
 10. Exporter vers Excel 
+11. Envoyer le résumé 
 9. Quitter 
 
 Choix : 
@@ -30,6 +31,7 @@ Statut : À faire
 7. Retirer une échéance 
 8. Sauvergarder 
 10. Exporter vers Excel 
+11. Envoyer le résumé 
 9. Quitter 
 
 Choix : 
@@ -51,6 +53,7 @@ Statut : À faire
 7. Retirer une échéance 
 8. Sauvergarder 
 10. Exporter vers Excel 
+11. Envoyer le résumé 
 9. Quitter 
 
 Choix : Identifiant de la tâche : La tâche 1 (« Tâche test A ») est maintenant terminée. Statut : À faire -> Terminée.
@@ -64,6 +67,7 @@ Choix : Identifiant de la tâche : La tâche 1 (« Tâche test A ») est mainten
 7. Retirer une échéance 
 8. Sauvergarder 
 10. Exporter vers Excel 
+11. Envoyer le résumé 
 9. Quitter 
 
 Choix : 
@@ -78,6 +82,7 @@ Sauvegarde réussie : 2 tâche(s) enregistrée(s).
 7. Retirer une échéance 
 8. Sauvergarder 
 10. Exporter vers Excel 
+11. Envoyer le résumé 
 9. Quitter 
 
 Choix : 

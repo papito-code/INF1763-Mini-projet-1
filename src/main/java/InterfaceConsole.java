@@ -23,17 +23,35 @@ public class InterfaceConsole {
     private static final int SAUVEGARDER = 8;
     private static final int QUITTER = 9;
     private static final int EXPORTER_EXCEL = 10;
+    private static final int ENVOYER_RESUME = 11;
 
     private final Scanner scanner;
     private final GestionnaireDeTaches gestionnaire;
     private final FichierTaches fichier;
+    private final Path dossierExports;
+    private final String rapportsUrl;
+    private final String rapportsCle;
     private final ExportExcel exportExcel = new ExportExcel();
 
     public InterfaceConsole(Scanner scanner, GestionnaireDeTaches gestionnaire, FichierTaches fichier) {
+        this(scanner, gestionnaire, fichier, Path.of("."));
+    }
+
+    public InterfaceConsole(Scanner scanner, GestionnaireDeTaches gestionnaire,
+                            FichierTaches fichier, Path dossierExports) {
+        this(scanner, gestionnaire, fichier, dossierExports, null, null);
+    }
+
+    public InterfaceConsole(Scanner scanner, GestionnaireDeTaches gestionnaire, FichierTaches fichier,
+                            Path dossierExports, String rapportsUrl, String rapportsCle) {
         this.scanner = scanner;
         this.gestionnaire = gestionnaire;
         this.fichier = fichier;
+        this.dossierExports = dossierExports;
+        this.rapportsUrl = rapportsUrl;
+        this.rapportsCle = rapportsCle;
     }
+
 
     public void demarrer() {
         while (true) {
@@ -47,6 +65,7 @@ public class InterfaceConsole {
                     + "\n" + RETIRER_ECHEANCE + ". Retirer une échéance "
                     + "\n" + SAUVEGARDER + ". Sauvergarder "
                     + "\n" + EXPORTER_EXCEL + ". Exporter vers Excel "
+                    + "\n" + ENVOYER_RESUME + ". Envoyer le résumé "
                     + "\n" + QUITTER + ". Quitter "
                     + "\n\nChoix : ");
             String saisiechoixMenu = scanner.nextLine();
@@ -87,6 +106,9 @@ public class InterfaceConsole {
 
             } else if (choix == EXPORTER_EXCEL) {
                 exporterExcel();
+
+            } else if (choix == ENVOYER_RESUME) {
+                envoyerResume();
 
             } else if (choix == QUITTER) {
                 System.out.println();
@@ -371,7 +393,8 @@ public class InterfaceConsole {
         String nom = NomExport.completer(scanner.nextLine());
 
         try {
-            int nombreTaches = exportExcel.exporter(gestionnaire.getTaches(), Path.of(nom));
+            Path cheminExport = dossierExports.resolve(nom);
+            int nombreTaches = exportExcel.exporter(gestionnaire.getTaches(), cheminExport);
             LOG.info("Export Excel réussi : {} tâche(s) exportée(s)", nombreTaches);
             System.out.println("Export réussi : " + nombreTaches + " tâche(s) exportée(s) dans " + nom + ".");
         } catch (IOException | InvalidPathException e) {
@@ -382,6 +405,22 @@ public class InterfaceConsole {
             System.out.println("Échec de l'export vers " + nom
                     + ". Vérifiez que le dossier existe et que le fichier n'est pas ouvert dans Excel.");
         }
+    }
+
+    private void envoyerResume() {
+        ResumeTaches resume = ResumeTaches.calculer(gestionnaire, LocalDate.now());
+
+        System.out.println();
+        System.out.println("=== Résumé des tâches ===");
+        System.out.println(Statut.A_FAIRE + " : " + resume.nombreAFaire());
+        System.out.println("Terminées : " + resume.nombreTerminees());
+        System.out.println("En retard : " + resume.nombreEnRetard());
+        System.out.println();
+        System.out.println("Service : " + rapportsUrl);
+        System.out.println("Clé : " + MasqueCle.masquer(rapportsCle));
+        System.out.println("Envoi simulé avec succès.");
+        LOG.info("Résumé envoyé (simulation) : {} à faire, {} terminée(s), {} en retard",
+                resume.nombreAFaire(), resume.nombreTerminees(), resume.nombreEnRetard());
     }
 
     private void afficherTaches(ArrayList<Tache> taches) {
