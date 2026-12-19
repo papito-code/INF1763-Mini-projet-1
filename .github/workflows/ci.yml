@@ -33,3 +33,38 @@ jobs:
         with:
           name: rapport-couverture
           path: target/site/jacoco/
+
+  publier:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Récupérer le code (pour le Dockerfile)
+        uses: actions/checkout@v4
+
+      - name: Récupérer le JAR testé par build
+        uses: actions/download-artifact@v4
+        with:
+          name: taskflow-jar
+          path: target/
+
+      - name: Se connecter au GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Construire et publier l'image
+        run: |
+          IMAGE=ghcr.io/papito-code/taskflow
+          VERSION=$(ls target/taskflow-*.jar | sed -E 's|target/taskflow-(.*)\.jar|\1|')
+          docker build \
+            -t $IMAGE:$VERSION \
+            -t $IMAGE:sha-${{ github.sha }} \
+            -t $IMAGE:run-${{ github.run_number }} \
+            .
+          docker push --all-tags $IMAGE
