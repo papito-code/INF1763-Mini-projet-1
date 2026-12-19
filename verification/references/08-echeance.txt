@@ -9,6 +9,7 @@ Chargement réussi : 2 tâche(s) chargée(s) depuis taches.csv.
 7. Retirer une échéance 
 8. Sauvergarder 
 10. Exporter vers Excel 
+11. Envoyer le résumé 
 9. Quitter 
 
 Choix : 
@@ -25,6 +26,7 @@ Identifiant de la tâche : Échéance (AAAA-MM-JJ) [Entrée = annuler] : Erreur 
 7. Retirer une échéance 
 8. Sauvergarder 
 10. Exporter vers Excel 
+11. Envoyer le résumé 
 9. Quitter 
 
 Choix : 
@@ -39,6 +41,7 @@ Identifiant de la tâche : La tâche 2 a déjà une échéance (2099-06-01). Uti
 7. Retirer une échéance 
 8. Sauvergarder 
 10. Exporter vers Excel 
+11. Envoyer le résumé 
 9. Quitter 
 
 Choix : 
@@ -55,6 +58,7 @@ La tâche 2 (« Tâche test B ») a maintenant pour nouvelle echeance : 2099-01-
 7. Retirer une échéance 
 8. Sauvergarder 
 10. Exporter vers Excel 
+11. Envoyer le résumé 
 9. Quitter 
 
 Choix : Identifiant de la tâche : 
@@ -69,6 +73,7 @@ La tâche 2 (« Tâche test B ») est maintenant sans échéance. Échéance : A
 7. Retirer une échéance 
 8. Sauvergarder 
 10. Exporter vers Excel 
+11. Envoyer le résumé 
 9. Quitter 
 
 Choix : Identifiant de la tâche : 
@@ -83,6 +88,7 @@ La tâche 2 n'a déjà pas d'échéance.
 7. Retirer une échéance 
 8. Sauvergarder 
 10. Exporter vers Excel 
+11. Envoyer le résumé 
 9. Quitter 
 
 Choix : 
@@ -98,6 +104,7 @@ La tâche 2 (« Tâche test B ») a maintenant l'échéance 2020-10-08.
 7. Retirer une échéance 
 8. Sauvergarder 
 10. Exporter vers Excel 
+11. Envoyer le résumé 
 9. Quitter 
 
 Choix : 
@@ -123,6 +130,7 @@ Statut : À faire
 7. Retirer une échéance 
 8. Sauvergarder 
 10. Exporter vers Excel 
+11. Envoyer le résumé 
 9. Quitter 
 
 Choix : 
