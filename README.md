@@ -42,17 +42,18 @@ Depuis la racine du projet, dans Git Bash :
 
     ./mvnw clean verify
     set -a; source .env; set +a
-    java -jar target/taskflow-1.2.0.jar
+    java -jar target/taskflow-*.jar
 
 - `./mvnw clean verify` compile, lance les tests et produit le rapport de couverture `target/site/jacoco/index.html`.
 - `set -a; source .env; set +a` charge les variables du fichier `.env` dans le terminal.
+- `target/taskflow-*.jar` désigne le JAR exécutable, quelle que soit la version construite.
 
 Sous Windows sans Git Bash, remplacez `./mvnw` par `mvnw.cmd`.
 
 ## Choisir l'environnement
 L'environnement est choisi par la variable `APP_ENV` : `dev` (par défaut), `test` ou `prod`. Le même JAR sert dans tous les environnements :
 
-    APP_ENV=prod java -jar target/taskflow-1.2.0.jar
+    APP_ENV=prod java -jar target/taskflow-*.jar
 
 Ordre de priorité, du plus fort au plus faible : paramètre `-D`, variable d'environnement, fichier `application-<env>.properties`, fichier `application.properties`. Si `RAPPORTS_CLE` manque ou si `APP_ENV` est inconnu, TaskFlow s'arrête au démarrage avec un message qui nomme la variable à définir.
 
@@ -62,7 +63,11 @@ Depuis la racine du projet, après `./mvnw clean package` :
     docker build -t taskflow:1.2.0 .
     docker run -it --rm --env-file .env taskflow:1.2.0
 
-Pour conserver les tâches dans un volume, récupérer les exports Excel sur le poste, utiliser Docker Compose ou installer une version publiée et revenir à la précédente : voir la documentation Word (sections 6 et 8).
+Avec cette commande, les tâches sont perdues à la suppression du conteneur (`--rm`). Pour les conserver d'un lancement à l'autre, montez un volume nommé et placez-y le fichier de données :
+
+    docker run -it --rm --env-file .env -e TASKFLOW_DONNEES=/donnees/taches.csv -v taskflow-donnees:/donnees taskflow:1.2.0
+
+Pour utiliser Docker Compose, récupérer les exports Excel sur le poste, ou installer une version publiée et revenir à la précédente : voir la documentation Word (sections 6 et 8).
 
 ## Fonctionnalités
 Menu principal :
