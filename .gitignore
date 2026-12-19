@@ -13,3 +13,5 @@ bin/
 target/
 logs/
 dependency-reduced-pom.xml
+# T-47 : exports Excel récupérés par le montage Docker
+exports/
