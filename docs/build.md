@@ -25,7 +25,7 @@ Sous Windows, la commande équivalente est `mvnw.cmd clean package`.
 | Partie | Rôle |
 | --- | --- |
 | `modelVersion` | Version du format du POM (4.0.0) |
-| `groupId` | Identifiant du groupe Maven : `ca.inf1763.equipe00` |
+| `groupId` | Identifiant du groupe Maven : `ca.inf1763.equipe19` |
 | `artifactId` | Nom du projet : `taskflow` |
 | `version` | `1.1.0` : version livrée (`1.1.0-SNAPSHOT` pendant le développement) |
 | `project.build.sourceEncoding` | Lecture des fichiers sources en UTF-8 |
@@ -74,7 +74,7 @@ Voir la section « Problème Log4j » ci-dessous.
 Extrait de `./mvnw dependency:tree` pour le POM intégrant US-15 et T-17, avant l'ajout du pont Log4j (T-16) et le passage à la version 1.1.0 :
 
 ```text
-ca.inf1763.equipe00:taskflow:jar:1.1.0-SNAPSHOT
+ca.inf1763.equipe19:taskflow:jar:1.1.0-SNAPSHOT
 +- ch.qos.logback:logback-classic:jar:1.6.8:compile
 |  +- ch.qos.logback:logback-core:jar:1.6.8:compile
 |  \- org.slf4j:slf4j-api:jar:2.0.19:compile
