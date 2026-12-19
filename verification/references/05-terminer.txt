@@ -9,6 +9,7 @@ Chargement réussi : 2 tâche(s) chargée(s) depuis taches.csv.
 7. Retirer une échéance 
 8. Sauvergarder 
 10. Exporter vers Excel 
+11. Envoyer le résumé 
 9. Quitter 
 
 Choix : Identifiant de la tâche : La tâche 1 (« Tâche test A ») est maintenant terminée. Statut : À faire -> Terminée.
@@ -22,6 +23,7 @@ Choix : Identifiant de la tâche : La tâche 1 (« Tâche test A ») est mainten
 7. Retirer une échéance 
 8. Sauvergarder 
 10. Exporter vers Excel 
+11. Envoyer le résumé 
 9. Quitter 
 
 Choix : Identifiant de la tâche : La tâche 1 est déjà terminée. Aucune modification n'est nécessaire.
@@ -35,6 +37,7 @@ Choix : Identifiant de la tâche : La tâche 1 est déjà terminée. Aucune modi
 7. Retirer une échéance 
 8. Sauvergarder 
 10. Exporter vers Excel 
+11. Envoyer le résumé 
 9. Quitter 
 
 Choix : 
@@ -60,6 +63,7 @@ Statut : À faire
 7. Retirer une échéance 
 8. Sauvergarder 
 10. Exporter vers Excel 
+11. Envoyer le résumé 
 9. Quitter 
 
 Choix : 

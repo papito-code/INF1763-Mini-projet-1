@@ -1,0 +1,81 @@
+Chargement réussi : 6 tâche(s) chargée(s) depuis taches.csv.
+
+1. Ajouter une tâche 
+2. Afficher les tâches 
+3. Terminer une tâche 
+4. Modifier la priorité 
+5. Attribuer une échéance 
+6. Modifier une échéance 
+7. Retirer une échéance 
+8. Sauvergarder 
+10. Exporter vers Excel 
+11. Envoyer le résumé 
+9. Quitter 
+
+Choix : 
+=== Résumé des tâches ===
+À faire : 4
+Terminées : 2
+En retard : 2
+
+Service : http://localhost:8081/rapports
+Clé : <masquée>
+Envoi simulé avec succès.
+
+1. Ajouter une tâche 
+2. Afficher les tâches 
+3. Terminer une tâche 
+4. Modifier la priorité 
+5. Attribuer une échéance 
+6. Modifier une échéance 
+7. Retirer une échéance 
+8. Sauvergarder 
+10. Exporter vers Excel 
+11. Envoyer le résumé 
+9. Quitter 
+
+Choix : Identifiant de la tâche : La tâche 1 (« Rendre le rapport d'étape ») est maintenant terminée. Statut : À faire -> Terminée.
+
+1. Ajouter une tâche 
+2. Afficher les tâches 
+3. Terminer une tâche 
+4. Modifier la priorité 
+5. Attribuer une échéance 
+6. Modifier une échéance 
+7. Retirer une échéance 
+8. Sauvergarder 
+10. Exporter vers Excel 
+11. Envoyer le résumé 
+9. Quitter 
+
+Choix : 
+=== Résumé des tâches ===
+À faire : 3
+Terminées : 3
+En retard : 1
+
+Service : http://localhost:8081/rapports
+Clé : <masquée>
+Envoi simulé avec succès.
+
+1. Ajouter une tâche 
+2. Afficher les tâches 
+3. Terminer une tâche 
+4. Modifier la priorité 
+5. Attribuer une échéance 
+6. Modifier une échéance 
+7. Retirer une échéance 
+8. Sauvergarder 
+10. Exporter vers Excel 
+11. Envoyer le résumé 
+9. Quitter 
+
+Choix : 
+Au revoir !
+--- taches.csv ---
+1;Rendre le rapport d'étape;Élevée;2020-03-15;À faire
+2;Réserver la salle;Normale;2020-05-01;Terminée
+3;Préparer la démonstration;Normale;2099-06-01;À faire
+4;Relire la documentation;Basse;;À faire
+5;Publier la version;Élevée;2099-12-31;Terminée
+6;Corriger les scénarios;Normale;2020-11-20;À faire

@@ -9,6 +9,7 @@ Chargement réussi : 4 tâche(s) chargée(s) depuis taches.csv.
 7. Retirer une échéance 
 8. Sauvergarder 
 10. Exporter vers Excel 
+11. Envoyer le résumé 
 9. Quitter 
 
 Choix : 
@@ -46,6 +47,7 @@ Statut : À faire
 7. Retirer une échéance 
 8. Sauvergarder 
 10. Exporter vers Excel 
+11. Envoyer le résumé 
 9. Quitter 
 
 Choix : 
@@ -60,6 +62,7 @@ Sauvegarde réussie : 4 tâche(s) enregistrée(s).
 7. Retirer une échéance 
 8. Sauvergarder 
 10. Exporter vers Excel 
+11. Envoyer le résumé 
 9. Quitter 
 
 Choix : 

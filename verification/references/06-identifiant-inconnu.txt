@@ -9,6 +9,7 @@ Chargement réussi : 2 tâche(s) chargée(s) depuis taches.csv.
 7. Retirer une échéance 
 8. Sauvergarder 
 10. Exporter vers Excel 
+11. Envoyer le résumé 
 9. Quitter 
 
 Choix : Identifiant de la tâche : 
@@ -29,6 +30,7 @@ Identifiant de la tâche : La tâche 1 (« Tâche test A ») est maintenant term
 7. Retirer une échéance 
 8. Sauvergarder 
 10. Exporter vers Excel 
+11. Envoyer le résumé 
 9. Quitter 
 
 Choix : Identifiant de la tâche : 
@@ -44,6 +46,7 @@ Identifiant de la tâche : Nouvelle priorité (Basse, Normale ou Élevée) :
 7. Retirer une échéance 
 8. Sauvergarder 
 10. Exporter vers Excel 
+11. Envoyer le résumé 
 9. Quitter 
 
 Choix : 
@@ -61,6 +64,7 @@ Identifiant de la tâche : Échéance (AAAA-MM-JJ) [Entrée = annuler] : La tâc
 7. Retirer une échéance 
 8. Sauvergarder 
 10. Exporter vers Excel 
+11. Envoyer le résumé 
 9. Quitter 
 
 Choix : 
@@ -79,6 +83,7 @@ La tâche 2 (« Tâche test B ») a maintenant pour nouvelle echeance : 2099-04-
 7. Retirer une échéance 
 8. Sauvergarder 
 10. Exporter vers Excel 
+11. Envoyer le résumé 
 9. Quitter 
 
 Choix : Identifiant de la tâche : 
@@ -96,6 +101,7 @@ La tâche 2 (« Tâche test B ») est maintenant sans échéance. Échéance : A
 7. Retirer une échéance 
 8. Sauvergarder 
 10. Exporter vers Excel 
+11. Envoyer le résumé 
 9. Quitter 
 
 Choix : 
@@ -121,6 +127,7 @@ Statut : À faire
 7. Retirer une échéance 
 8. Sauvergarder 
 10. Exporter vers Excel 
+11. Envoyer le résumé 
 9. Quitter 
 
 Choix : 

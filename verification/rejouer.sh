@@ -76,7 +76,9 @@ executer() {
     if [ -f "$VERIF/donnees/$nom.csv" ]; then
         cp "$VERIF/donnees/$nom.csv" "$dossier/taches.csv"
     fi
-    (cd "$dossier" && MSYS_NO_PATHCONV=1 timeout 10 java -Dstdout.encoding=UTF-8 -cp "$CLASSES" Main < "$scenario") > "$sortie"
+    # La clé masquée dépend de RAPPORTS_CLE : la ligne est remplacée pour que la sortie ne dépende pas de la clé de chacun.
+    (cd "$dossier" && MSYS_NO_PATHCONV=1 timeout 10 java -Dstdout.encoding=UTF-8 -cp "$CLASSES" Main < "$scenario") |
+        sed 's/^Clé : .*$/Clé : <masquée>/' > "$sortie"
     if [ -f "$dossier/taches.csv" ]; then
         echo "--- taches.csv ---" >> "$sortie"
         cat "$dossier/taches.csv" >> "$sortie"
