@@ -140,6 +140,18 @@ public class GestionnaireDeTaches {
         }
     }
 
+    public int compterTachesEnRetard(LocalDate aujourdhui) {
+        if (aujourdhui == null) {
+            throw new IllegalArgumentException("La date du jour est obligatoire.");
+        }
+        int nombre = 0;
+        for (Tache tache : taches) {
+            if (tache.estEnRetard(aujourdhui)) {
+                nombre++;
+            }
+        }
+        return nombre;
+    }
 
 
 }
