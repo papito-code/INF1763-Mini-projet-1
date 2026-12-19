@@ -1,0 +1,14 @@
+services:
+  taskflow:
+    build: .
+    env_file:
+      - .env
+    environment:
+      TASKFLOW_DONNEES: /donnees/taches.csv
+      TASKFLOW_EXPORTS: /exports
+    volumes:
+      - donnees:/donnees
+      - ./exports:/exports
+
+volumes:
+  donnees:
